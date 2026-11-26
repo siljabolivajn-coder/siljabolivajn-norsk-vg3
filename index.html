@@ -62,29 +62,16 @@
     color: #fff; border-radius: 6px; padding: .35rem .7rem; font-size: 1rem; cursor: pointer;
   }
 
-  /* ---------- Toppbilde ---------- */
-  .topp {
-    background: #ead6d7;
-    color: #263d57;
-  }
-  .topp-indre {
-    max-width: 1100px; margin: 0 auto;
-    padding: 3rem 1.25rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.75rem;
-    text-align: center;
-  }
-  .topp h1 { font-size: clamp(2rem, 4.5vw, 3rem); }
-  .topp p { font-size: 1.2rem; max-width: 36ch; margin: .8rem auto 0; color: #3f536b; }
-  .topp img {
-    display: block;
-    width: min(100%, 760px);
-    height: auto;
-    border-radius: 14px;
-    box-shadow: 0 10px 30px rgba(38,61,87,.18);
-  }
+  /* ---------- Toppbilde (hero) ---------- */
+  .topp { position: relative; min-height: clamp(320px, 55vh, 560px);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; color: #fff; background: #263d57; }
+  .topp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .topp::after { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(rgba(20,35,55,.25), rgba(20,35,55,.55)); }
+  .topp-indre { position: relative; z-index: 1; max-width: 1100px; padding: 3rem 1.25rem; text-align: center; }
+  .topp h1 { font-size: clamp(2rem, 5vw, 3.5rem); text-shadow: 0 2px 12px rgba(0,0,0,.4); }
+  .topp p { font-size: 1.25rem; max-width: 36ch; margin: .8rem auto 0; color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.4); }
 
   /* ---------- Innhold ---------- */
   main { max-width: 1100px; margin: 0 auto; padding: 0 1.25rem; }
