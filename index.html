@@ -63,13 +63,39 @@
   }
 
   /* ---------- Toppbilde (hero) ---------- */
-  .topp { position: relative; min-height: clamp(320px, 55vh, 560px);
-    display: flex; align-items: center; justify-content: center;
-    overflow: hidden; color: #fff; background: #263d57; }
-  .topp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .topp::after { content: ""; position: absolute; inset: 0;
-    background: linear-gradient(rgba(20,35,55,.25), rgba(20,35,55,.55)); }
-  .topp-indre { position: relative; z-index: 1; max-width: 1100px; padding: 3rem 1.25rem; text-align: center; }
+  .topp {
+    position: relative;
+    isolation: isolate;
+    min-height: clamp(320px, 55vh, 560px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #fff;
+    background: #263d57;
+  }
+  .topp img {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .topp::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(rgba(20,35,55,.25), rgba(20,35,55,.55));
+  }
+  .topp-indre {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    padding: 3rem 1.25rem;
+    text-align: center;
+  }
   .topp h1 { font-size: clamp(2rem, 5vw, 3.5rem); text-shadow: 0 2px 12px rgba(0,0,0,.4); }
   .topp p { font-size: 1.25rem; max-width: 36ch; margin: .8rem auto 0; color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.4); }
 
@@ -176,12 +202,10 @@
 
 <!-- ===== TOPPBILDE ===== -->
 <header class="topp">
+  <img src="fjellhytte-topp-2000%20(1).webp" alt="Fjellhytte i et norsk fjellandskap">
   <div class="topp-indre">
-    <img src="02-fjell-topp.webp" alt="Fjellandskap" width="512" height="343">
-    <div>
-      <h1>Velkommen til norsk for vg3!</h1>
-      <p>Her kan du finne ulike ressurser du kan bruke i læringen din.</p>
-    </div>
+    <h1>Velkommen til norsk for vg3!</h1>
+    <p>Her kan du finne ulike ressurser du kan bruke i læringen din.</p>
   </div>
 </header>
 
@@ -242,11 +266,6 @@
 </footer>
 
 <script>
-  /* =========================================================
-     MAPPENE (kortene på forsiden)
-     - lenke: skriv mappenavnet når det finnes innhold, f.eks. "fagstoff/"
-     - lenke: "" betyr at kortet viser «Kommer snart»
-     ========================================================= */
   const mapper = [
     { tittel: "Fagstoff",        ikon: "📚", farge: "#1f6f78", tekst: "Forklaringer og teori du kan lese.",            lenke: "" },
     { tittel: "Oppgaver",        ikon: "✏️", farge: "#5a7d3a", tekst: "Oppgaver til å jobbe med i og etter timen.",   lenke: "" },
@@ -257,19 +276,12 @@
     { tittel: "Eksamen",         ikon: "🎓", farge: "#2f5d8a", tekst: "Forbered deg til eksamen med tips og tidligere oppgaver.", lenke: "" }
   ];
 
-  /* =========================================================
-     OPPDATERINGER
-     Legg til nye beskjeder ØVERST i lista. Format:
-     { dato: "12.11.2026", tekst: "Det du vil si" },
-     De to nyeste får automatisk et «Ny»-merke.
-     ========================================================= */
   const oppdateringer = [
     { dato: "13.11.2026", tekst: "Ny Kahoot om nynorsk er lagt ut under Nynorsk." },
     { dato: "12.11.2026", tekst: "Ni nye spill er lagt ut under Spill – blant annet «Realismen under lupen» og to 8-bit-spill." },
     { dato: "12.11.2026", tekst: "Velkommen! Nettsiden for norsk vg3 er nå åpen. Nye ressurser kommer fortløpende." }
   ];
 
-  /* ----- Det under trenger du ikke endre ----- */
   const rutenett = document.getElementById("kortrutenett");
   mapper.forEach(m => {
     const el = document.createElement(m.lenke ? "a" : "div");
