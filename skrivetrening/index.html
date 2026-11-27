@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Skrivetrening for norsk vg3: øv på kortsvar og retorisk analyse.">
+  <title>Skrivetrening – Norsk vg3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink:#22303a; --muted:#5d6b75; --fjord:#1f6f78; --deep:#134a52; --bg:#f7f9f8; --line:#dde5e4; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:1.08rem/1.6 "Source Sans 3",system-ui,sans-serif; color:var(--ink); background:var(--bg); }
+    header { color:#fff; background:linear-gradient(135deg,var(--deep),var(--fjord)); padding:2rem 1.25rem 2.5rem; }
+    .header-inner, main, footer { max-width:1000px; margin:0 auto; }
+    .back { display:inline-block; color:#e3f2f2; text-decoration:none; font-weight:600; margin-bottom:1rem; }
+    .back:hover, .back:focus-visible { color:#fff; text-decoration:underline; }
+    h1,h2,h3 { font-family:Fraunces,Georgia,serif; line-height:1.2; }
+    h1 { margin:0; font-size:clamp(2rem,5vw,3rem); }
+    header p { margin:.6rem 0 0; color:#e3f2f2; }
+    main { padding:2.5rem 1.25rem; }
+    h2 { margin:0 0 .4rem; font-size:1.8rem; }
+    .intro { margin:0 0 1.4rem; color:var(--muted); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:1.25rem; }
+    .card { display:flex; flex-direction:column; padding:1.4rem; background:#fff; border:1px solid var(--line); border-top:5px solid var(--accent); border-radius:12px; box-shadow:0 4px 16px rgba(20,50,60,.08); color:inherit; text-decoration:none; transition:transform .15s,box-shadow .15s; }
+    .card:hover,.card:focus-visible { transform:translateY(-3px); box-shadow:0 8px 24px rgba(20,50,60,.14); }
+    .icon { display:grid; place-items:center; width:3rem; height:3rem; margin-bottom:.8rem; border-radius:10px; background:color-mix(in srgb,var(--accent) 14%,white); font-size:1.6rem; }
+    h3 { margin:0; font-size:1.35rem; }
+    .card p { flex:1; margin:.4rem 0 1rem; color:var(--muted); }
+    .action { color:var(--accent); font-weight:700; }
+    footer { padding:0 1.25rem 2rem; color:var(--muted); font-size:.95rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="back" href="../">← Tilbake til forsiden</a>
+      <h1>📝 Skrivetrening</h1>
+      <p>Velg en skriveøving og jobb deg gjennom den i ditt eget tempo.</p>
+    </div>
+  </header>
+  <main>
+    <h2>Øvinger</h2>
+    <p class="intro">Skriv, få enkel tilbakemelding og prøv igjen. Teksten behandles lokalt i nettleseren.</p>
+    <div class="grid">
+      <a class="card" href="../Skrivetrening/kortsvar.html" style="--accent:#16a374">
+        <span class="icon" aria-hidden="true">⚡</span>
+        <h3>Kortsvar</h3>
+        <p>Øv på å skrive et kort og presist svar med tydelig struktur, fagbegreper og kildehenvisning.</p>
+        <span class="action">Åpne kortsvar →</span>
+      </a>
+      <a class="card" href="../Skrivetrening/retorisk-analyse.html" style="--accent:#6a4fd8">
+        <span class="icon" aria-hidden="true">✍️</span>
+        <h3>Retorisk analyse</h3>
+        <p>Tren på å analysere hvordan en tekst bruker etos, logos, patos, kairos og aptum.</p>
+        <span class="action">Åpne retorisk analyse →</span>
+      </a>
+    </div>
+  </main>
+  <footer>Laget for norsk vg3 · Silja Nordvik</footer>
+</body>
+</html>
