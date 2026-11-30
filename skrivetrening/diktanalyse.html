@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Siden får ikke lov til å sende noe ut av nettleseren. All sjekk skjer lokalt. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'">
+<meta name="author" content="Silja Nordvik">
+<title>Skriveverksted: Diktanalyse – Silja Nordvik</title>
+<style>
+
+  :root { --bg:#fff8ef; --card:#fff; --ink:#24243a; --muted:#5e6077; --accent:#6a4fd8; --accent2:#ff7a59;
+          --etos:#2f7de1; --logos:#16a374; --patos:#e2457f; --kairos:#f08a24; --aptum:#8b5cf6;
+          --ok:#16a374; --okbg:#e7f8f0; --delvis:#d9822b; --delvisbg:#fff3e2; --nei:#e2457f; --neibg:#fdecf2; --line:#ece3f7; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); line-height:1.55;
+         background-image: radial-gradient(circle at 8% 12%, #ffe3d3 0, transparent 28%), radial-gradient(circle at 92% 30%, #e4dcff 0, transparent 30%), radial-gradient(circle at 15% 85%, #d8f5ea 0, transparent 28%); background-attachment: fixed; }
+  header { background: linear-gradient(120deg, #6a4fd8 0%, #e2457f 55%, #ff9a3c 100%); color:#fff; padding: 36px 20px 30px; margin-bottom: 26px; box-shadow: 0 6px 24px rgba(106,79,216,.25); }
+  .hode { max-width: 880px; margin: 0 auto; }
+  main, footer { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+  h1 { font-size: 2rem; margin: 0 0 6px; }
+  .byline { margin: 0 0 14px; opacity: .95; }
+  .velkommen { margin: 0; font-size: 1.08rem; max-width: 640px; }
+  .merker { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+  .merke { background: rgba(255,255,255,.22); border: 1px solid rgba(255,255,255,.5); padding: 4px 12px; border-radius: 999px; font-weight: 600; font-size: .92rem; }
+  h2 { font-size: 1.25rem; margin: 0 0 10px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; margin-bottom: 22px; box-shadow: 0 4px 16px rgba(80,60,140,.07); border-top: 6px solid var(--accent); }
+  .card.skriv { border-top-color: var(--logos); }
+  .card.tilbake { border-top-color: var(--accent2); }
+  ul { padding-left: 1.2em; margin: 6px 0; }
+  li { margin: 3px 0; }
+  label { font-weight: 600; display:block; margin-bottom: 6px; }
+  .hint { color: var(--muted); font-size: .92rem; margin: 0 0 8px; }
+  textarea { width:100%; font: inherit; font-size: 1rem; padding: 14px; border:2px solid var(--line); border-radius: 12px; resize: vertical; background:#fffdfa; transition: border-color .2s; }
+  textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(106,79,216,.15); }
+  #tekst { min-height: 320px; }
+  #kilder { min-height: 120px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92rem; }
+  .teller { font-size: .95rem; color: var(--muted); margin: 8px 0 18px; }
+  .teller strong { color: var(--ink); }
+  .bar { height: 10px; background: #efe9fb; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+  .bar > span { display:block; height:100%; width:0; border-radius: 999px; background: linear-gradient(90deg, var(--kairos), var(--patos), var(--accent)); transition: width .3s; }
+  button { font: inherit; font-weight: 700; padding: 11px 20px; border-radius: 999px; border: 2px solid var(--accent); background: linear-gradient(120deg, #6a4fd8, #e2457f); color:#fff; cursor:pointer; box-shadow: 0 4px 12px rgba(226,69,127,.25); transition: transform .1s; }
+  button:hover { transform: translateY(-1px); }
+  button.sek { background: #fff; color: var(--accent); box-shadow: none; }
+  button:focus-visible { outline: 3px solid #c9b8ff; outline-offset: 2px; }
+  .knapper { display:flex; gap:10px; flex-wrap: wrap; }
+  #resultat { display:none; }
+  .sjekk { display:flex; gap:12px; padding: 12px 14px; border-radius: 12px; margin-top: 10px; }
+  .sjekk.ok { background: var(--okbg); } .sjekk.delvis { background: var(--delvisbg); } .sjekk.nei { background: var(--neibg); }
+  .ikon { font-size: 1.05rem; width: 2em; height: 2em; flex: none; display:flex; align-items:center; justify-content:center; border-radius: 50%; color:#fff; font-weight: 700; }
+  .ok .ikon { background: var(--ok); } .delvis .ikon { background: var(--delvis); } .nei .ikon { background: var(--nei); }
+  .sjekk h3 { margin: 0 0 2px; font-size: 1rem; }
+  .sjekk p { margin: 2px 0; }
+  .sjekk ul { margin-top: 4px; }
+  .oppsum { font-weight: 700; font-size: 1.08rem; margin: 0 0 6px; }
+  .oppsum.alt { color: var(--ok); }
+  .poeng { display:flex; gap:6px; margin: 8px 0 4px; }
+  .poeng span { width: 30px; height: 10px; border-radius: 999px; background: #efe9fb; }
+  .poeng span.pa { background: linear-gradient(90deg, var(--logos), #4fd1a1); }
+  code { background:#f3eefe; padding: 1px 6px; border-radius: 6px; font-size: .92em; }
+  details { margin-top: 10px; background: #faf7ff; border-radius: 12px; padding: 10px 14px; }
+  summary { cursor: pointer; font-weight: 700; color: var(--accent); }
+  .personvern { font-size: .92rem; color: var(--ink); background: #eefaf5; border-left: 4px solid var(--logos); padding: 10px 12px; border-radius: 8px; }
+  .begrep { display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 10px 0 4px; padding: 0; list-style: none; }
+  .begrep li { margin: 0; padding: 12px; border-radius: 12px; color: #fff; font-size: .92rem; }
+  .begrep li strong { display:block; font-size: 1.08rem; margin-bottom: 2px; }
+  .b-etos { background: var(--etos); } .b-logos { background: var(--logos); } .b-patos { background: var(--patos); } .b-kairos { background: var(--kairos); } .b-aptum { background: var(--aptum); }
+  .t-etos { color: var(--etos); } .t-logos { color: var(--logos); } .t-patos { color: var(--patos); } .t-kairos { color: var(--kairos); } .t-aptum { color: var(--aptum); }
+  .chip { display:inline-block; padding: 1px 10px; border-radius: 999px; color:#fff; font-weight: 600; font-size: .9rem; margin: 0 2px; }
+  .hero { margin: 20px 0 0; }
+  .hero img { display:block; width:100%; height:auto; border-radius: 16px; border: 4px solid rgba(255,255,255,.7); box-shadow: 0 10px 30px rgba(40,20,80,.3); }
+  footer { color: var(--muted); font-size: .88rem; padding-bottom: 40px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+  header { background: linear-gradient(120deg, #16a374 0%, #6a4fd8 50%, #e2457f 100%); }
+  .card.forbered { border-top-color: var(--kairos); }
+  .tittelfelt { width:100%; font: inherit; font-size: 1.15rem; font-weight: 700; padding: 12px 14px; border:2px solid var(--line); border-radius: 12px; background:#fffdfa; }
+  .tittelfelt:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(106,79,216,.15); }
+  .kart { display:grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 4px 0 18px; }
+  .kart div { background:#faf7ff; border-radius: 12px; padding: 8px 10px; font-size: .88rem; }
+  .kart div.mangler { opacity: .55; }
+  .kart strong { display:block; font-size: .9rem; }
+  .kart .bar { height: 8px; margin-top: 4px; }
+  .kart .over > span { background: var(--delvis); }
+  .struktur { display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 10px 0 4px; padding: 0; list-style: none; }
+  .struktur li { margin: 0; padding: 12px; border-radius: 12px; color: #fff; font-size: .92rem; }
+  .struktur li strong { display:block; font-size: 1.05rem; margin-bottom: 2px; }
+  .huske label { font-weight: 400; display:flex; gap: 8px; align-items: flex-start; margin: 6px 0; }
+  .huske input { margin-top: 5px; accent-color: var(--accent); }
+  .oppg { background:#fff; border:1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin: 10px 0; }
+  .oppg p { margin: 4px 0; }
+  .oppg .komm { color: #2b5ea8; font-style: italic; }
+  @media (max-width: 560px) { .kart { grid-template-columns: repeat(2, 1fr); } }
+</style>
+<style>
+  header { background: linear-gradient(120deg, #8b5cf6 0%, #e2457f 55%, #f08a24 100%); }
+  .card.maal { border-top-color: var(--aptum); }
+  .ramme { width:100%; border-collapse: separate; border-spacing: 0 8px; }
+  .ramme td { background:#faf7ff; padding: 10px 14px; vertical-align: top; }
+  .ramme td:first-child { border-radius: 12px 0 0 12px; font-weight: 700; width: 30%; }
+  .ramme td:last-child { border-radius: 0 12px 12px 0; }
+  .ramme em { color: #2b5ea8; }
+  .kart { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+  .sjekk.info { background: #eef4fd; } .info .ikon { background: var(--etos); }
+  .hero svg { display:block; width:100%; height:auto; border-radius: 16px; border: 4px solid rgba(255,255,255,.7); box-shadow: 0 10px 30px rgba(40,20,80,.3); }
+  .rim { display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 10px 0 4px; padding: 0; list-style: none; }
+  .rim li { margin: 0; padding: 10px 12px; border-radius: 12px; background:#faf7ff; font-size: .95rem; }
+  .rim li strong { display:block; }
+  .rim code { background:#fff; }
+  .bindere { width:100%; border-collapse: separate; border-spacing: 0 6px; font-size: .95rem; }
+  .bindere td { background:#faf7ff; padding: 8px 12px; vertical-align: top; }
+  .bindere td:first-child { border-radius: 12px 0 0 12px; font-weight: 700; width: 38%; }
+  .bindere td:last-child { border-radius: 0 12px 12px 0; }
+  .valgfri { font-weight: 400; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <div class="hode">
+    <h1>Skriveverksted: Diktanalyse 🪶</h1>
+    <p class="byline">Norsk vg3 · Laget av Silja Nordvik</p>
+    <p class="velkommen">Velkommen! Her øver du på å analysere og tolke et dikt. Du skal vise hva diktet handler om, hvordan det er bygd opp, og hvordan virkemidlene får fram temaet. Skriv, sjekk og prøv igjen så mange ganger du vil.</p>
+    <figure class="hero" aria-hidden="true">
+      <svg viewBox="0 0 1200 480" xmlns="http://www.w3.org/2000/svg" role="img">
+        <defs>
+          <linearGradient id="himmel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdf2ff"/><stop offset=".55" stop-color="#ffe6ef"/><stop offset="1" stop-color="#fff1df"/></linearGradient>
+          <linearGradient id="fjaer" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset=".6" stop-color="#e2457f"/><stop offset="1" stop-color="#f08a24"/></linearGradient>
+        </defs>
+        <rect width="1200" height="480" fill="url(#himmel)"/>
+        <circle cx="120" cy="90" r="70" fill="#e4dcff" opacity=".7"/><circle cx="1110" cy="400" r="90" fill="#ffd9c2" opacity=".7"/><circle cx="1040" cy="80" r="40" fill="#d8f5ea" opacity=".9"/>
+        <g transform="rotate(-3 520 250)">
+          <rect x="300" y="40" width="460" height="410" rx="18" fill="#fff" stroke="#ece3f7" stroke-width="4"/>
+          <rect x="350" y="78" width="250" height="18" rx="9" fill="#24243a"/>
+          <g fill="#c9b8ff"><rect x="350" y="130" width="300" height="12" rx="6"/><rect x="350" y="158" width="250" height="12" rx="6"/><rect x="350" y="186" width="290" height="12" rx="6"/><rect x="350" y="214" width="220" height="12" rx="6"/></g>
+          <g fill="#ffb9d0"><rect x="350" y="270" width="270" height="12" rx="6"/><rect x="350" y="298" width="230" height="12" rx="6"/><rect x="350" y="326" width="285" height="12" rx="6"/><rect x="350" y="354" width="200" height="12" rx="6"/></g>
+          <g font-family="system-ui, sans-serif" font-weight="700" font-size="22">
+            <text x="690" y="143" fill="#8b5cf6">a</text><text x="690" y="171" fill="#e2457f">b</text><text x="690" y="199" fill="#8b5cf6">a</text><text x="690" y="227" fill="#e2457f">b</text>
+            <text x="690" y="283" fill="#16a374">c</text><text x="690" y="311" fill="#f08a24">d</text><text x="690" y="339" fill="#16a374">c</text><text x="690" y="367" fill="#f08a24">d</text>
+          </g>
+          <text x="350" y="420" font-family="system-ui, sans-serif" font-size="18" fill="#5e6077">strofe · verselinje · rim · rytme</text>
+        </g>
+        <g transform="translate(880 70) rotate(28)">
+          <path d="M0 0 C 70 60, 80 200, 20 320 C -40 200, -60 80, 0 0 Z" fill="url(#fjaer)"/>
+          <path d="M8 20 L 18 340" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+          <g stroke="#fff" stroke-width="3" opacity=".7"><path d="M12 90 L 52 70"/><path d="M13 140 L 58 125"/><path d="M14 190 L 55 182"/><path d="M11 110 L -30 95"/><path d="M12 165 L -35 158"/></g>
+        </g>
+        <g fill="#6a4fd8" opacity=".75"><circle cx="210" cy="300" r="6"/><circle cx="240" cy="340" r="4"/><circle cx="190" cy="370" r="5"/><circle cx="960" cy="420" r="6"/><circle cx="1000" cy="250" r="4"/></g>
+      </svg>
+    </figure>
+    <div class="merker" aria-hidden="true"><span class="merke">Motiv og tema</span><span class="merke">Komposisjon</span><span class="merke">Språklige virkemidler</span><span class="merke">Person- og miljøskildring</span><span class="merke">APA7</span></div>
+  </div>
+</header>
+
+<main>
+  <section class="card" aria-labelledby="oppgave">
+    <h2 id="oppgave">🎯 Oppgaven</h2>
+    <p>Skriv en analyse av diktet du har fått av læreren din.</p>
+    <ul>
+      <li>Gi teksten en <strong>egen overskrift</strong> som er passende og relevant for analysen din.</li>
+      <li>Teksten skal ha en <strong>innledning</strong>, en <strong>hoveddel med flere avsnitt</strong> og en <strong>avslutning</strong>.</li>
+      <li>Skriv om <strong>motiv og tema</strong>, <strong>komposisjon</strong> og <strong>språklige virkemidler</strong>. Skriv om <strong>person- og miljøskildring</strong> hvis personer eller miljø spiller en sentral rolle i diktet.</li>
+      <li>Vis til <strong>eksempler fra teksten</strong> for å underbygge påstandene dine, og drøft <strong>funksjonen</strong> til virkemidlene: på hvilke måter er de med på å få fram temaet?</li>
+      <li>Vis til kildene dine etter <strong>APA7</strong>, både <strong>underveis i teksten</strong> og i en <strong>kildeliste</strong> til slutt. Diktet du analyserer er også en kilde.</li>
+      <li>Lengden får du av læreren din.</li>
+    </ul>
+    <p class="personvern">🔒 Teksten din blir værende på din egen maskin. Ingenting du skriver blir sendt, lagret eller delt. Sjekken skjer bare her i nettleseren. Når du lukker eller laster siden på nytt, forsvinner teksten, så kopier den over i et eget dokument før du går.</p>
+
+    <details>
+      <summary>Slik bygger du opp analysen (skriveramme)</summary>
+      <p class="hint">Det er ikke sikkert alle spørsmålene er like relevante for alle dikt. Velg ut det du synes er mest relevant.</p>
+      <table class="ramme">
+        <tr><td>Overskrift</td><td>En passende og relevant overskrift til analysen din.</td></tr>
+        <tr><td>1. Innledning</td><td>Tittel, forfatter, når og hvor diktet ble publisert (hvilken diktsamling), og hva som kjennetegner perioden.<br><em>Diktet «…» er skrevet av … og ble utgitt i diktsamlingen … i … Diktet hører til …</em></td></tr>
+        <tr><td>2. Motiv og tema</td><td>Hva handler diktet om i korte trekk? Hva er motivet, det konkrete innholdet? Formuler temaet, men vent med å gå i dybden.<br><em>Motivet i diktet er … Temaet kan være …</em></td></tr>
+        <tr><td>3. Komposisjon</td><td>Stemmen i diktet, tradisjonell eller modernistisk form, strofer og verselinjer, oppbygging av innholdet, rim og rimmønster.<br><em>Diktet har … strofer med … verselinjer … Det lyriske jeget …</em></td></tr>
+        <tr><td>4. Språklige virkemidler</td><td>De viktigste virkemidlene, ikke alle. Gi eksempler fra teksten og forklar funksjonen: hvordan får de fram temaet?<br><em>Et viktig virkemiddel i diktet er … Et eksempel er «…» Dette er med på å …</em></td></tr>
+        <tr><td>(5. Person- og miljøskildring)</td><td>Tas bare med hvis personer og/eller miljø spiller en sentral rolle i diktet.</td></tr>
+        <tr><td>6. Avslutning: tema og tolkning</td><td>Hovedtemaet, ulike tolkninger, og hvordan virkemidlene fra punkt 2–4 får fram tematikken. Ingen nye momenter. Avslutt med et sluttpoeng med snert.</td></tr>
+        <tr><td>Kildeliste</td><td>Alle kildene du har vist til i teksten, også diktet. Ingen andre.</td></tr>
+      </table>
+      <p class="hint">Trykk Enter mellom hvert avsnitt når du skriver, så finner sjekken avsnittene dine.</p>
+    </details>
+  </section>
+
+  <section class="card forbered" aria-labelledby="forbered">
+    <h2 id="forbered">🔍 Før du skriver: spørsmål du kan stille til diktet</h2>
+    <details>
+      <summary>1. Innledning</summary>
+      <ul>
+        <li>Hva er tittelen på teksten?</li>
+        <li>Hvem er forfatteren av teksten?</li>
+        <li>Når og hvor ble den publisert? Hvilken diktsamling?</li>
+        <li>Hva kjennetegner perioden diktet ble skrevet i?</li>
+        <li>Du kan skrive litt om forfatteren, og hva som går igjen i hans eller hennes valg av temaer og motiver. Ta bare med informasjon om forfatteren som er relevant for verket du skriver om.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>2. Motiv og tema</summary>
+      <ul>
+        <li>Hva handler teksten om i <strong>korte</strong> trekk?</li>
+        <li>Hva er <strong>motivet</strong>, altså det konkrete innholdet i diktet? Hva beskrives i diktet?</li>
+        <li>Er det en spontan opplevelse, en situasjon, en episode, et sted, personer, et miljø, tanker eller en konflikt?</li>
+        <li>Er diktet <strong>episk</strong> (fortellende), eller er det konsentrert om <strong>et øyeblikk eller en stemning</strong>?</li>
+        <li>Formuler tekstens <strong>tema</strong>, men vent med å gå i dybden til senere i analysen.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>3. Komposisjon</summary>
+      <ul>
+        <li>Hvem er «stemmen» i diktet? Er det et <strong>lyrisk jeg</strong> som formidler en stemning eller et budskap?</li>
+        <li>Er diktet <strong>tradisjonelt</strong> (faste strofer, enderim, rytme) eller <strong>modernistisk</strong> (fri form)?</li>
+        <li>Hvor mange <strong>strofer</strong> har diktet? Hvor mange <strong>verselinjer</strong> har hver strofe? Er det noe spesielt med tegnsettingen?</li>
+        <li>Hvordan er innholdet bygd opp? Kronologisk? Brukes det gjentakelser eller kontraster? Finnes det en utvikling i diktet? Er det tydelige brudd eller overraskelser?</li>
+        <li>Hvilken type rim har diktet: <strong>enderim</strong> eller <strong>bokstavrim</strong>? Gi eksempler på rimordene.</li>
+        <li>Følger rimene et spesielt mønster?</li>
+      </ul>
+      <ul class="rim">
+        <li><strong>Parrim</strong><code>a-a-b-b</code></li>
+        <li><strong>Kryssrim</strong><code>a-b-a-b</code></li>
+        <li><strong>Omsluttende rim</strong><code>a-b-b-a</code></li>
+        <li><strong>Balladerim</strong><code>0-a-0-a</code></li>
+      </ul>
+    </details>
+    <details>
+      <summary>4. Språklige virkemidler</summary>
+      <ul>
+        <li>Trekk fram noen av de <strong>viktigste</strong> virkemidlene du finner, ikke alle, og gå nærmere inn på dem.</li>
+        <li><strong>Symboler</strong>: farger, vær, gjenstander, årstid, bygninger, ansiktstrekk, dyr, klær, kjøretøy, navn eller lignende. Hva er de symbol på?</li>
+        <li>Finner du <strong>metaforer</strong> eller <strong>sammenligninger</strong>, <strong>besjeling</strong> eller <strong>personifikasjon</strong>?</li>
+        <li>Finner du noen <strong>allusjoner</strong> til andre tekster eller personer?</li>
+        <li><strong>Gjentakelser</strong>? <strong>Kontraster</strong>?</li>
+        <li>Gir <strong>bildebruken</strong> bestemte assosiasjoner?</li>
+        <li>Er det noe spesielt med <strong>ordvalget</strong> eller språket i diktet? For eksempel dialekt, sosiolekt, etnolekt, høystil eller lavstil.</li>
+        <li>Hva er <strong>funksjonen</strong> til virkemidlene du trekker fram? Altså: hvordan får de fram temaet?</li>
+      </ul>
+      <div class="oppg">
+        <p class="komm">Husk: ett virkemiddel, et eksempel fra diktet i anførselstegn « », og så funksjonen. Hvordan er virkemiddelet med på å få fram temaet?</p>
+      </div>
+    </details>
+    <details>
+      <summary>5. Person- og miljøskildring (bare hvis det er sentralt)</summary>
+      <ul>
+        <li>Tas bare med hvis personer og/eller miljø spiller en sentral rolle i diktet.</li>
+        <li>Hvordan kan du karakterisere de sentrale <strong>personene</strong> i diktet? Hvilken funksjon har de i diktet?</li>
+        <li>Hvordan kan du karakterisere <strong>miljøet</strong> i diktet? Hvilken funksjon har miljøet i diktet?</li>
+      </ul>
+    </details>
+    <details>
+      <summary>6. Avslutning: tema og tolkning</summary>
+      <ul>
+        <li>Ikke trekk inn nye momenter i avslutningen. Alt må være diskutert på forhånd i hoveddelen.</li>
+        <li>Det er ikke interessant hva du personlig mener om diktet. I artikkelsjangeren skal du <strong>vise</strong>, ikke mene. Ellers kan analysen fort bikke over i en anmeldelse. Hold deg selv utenfor teksten, og vis hva du har funnet.</li>
+        <li>Hva er hovedtemaet eller hovedtemaene i teksten?</li>
+        <li>Kan diktets innhold tolkes på flere måter? Hvilke?</li>
+        <li>Hvilke hendelser og virkemidler er viktige for å få fram tematikken? Koble sammen temaet og virkemidlene du har trukket fram i punkt 2–4.</li>
+        <li>Er diktet skrevet i en annen tid, kan du kommentere om det har noe å si mennesker i dag.</li>
+        <li>Avslutt med et sluttpoeng med snert, uten at det blir klisjéfylt.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Vanlige tekstbindere</summary>
+      <table class="bindere">
+        <tr><td>Når du skal gi tilleggsinformasjon</td><td>og, videre, forresten, dessuten, for eksempel, i tillegg</td></tr>
+        <tr><td>Når du skal vise kontraster</td><td>men, enda, selv om, derimot, på tross av, likevel, i stedet for, tvert imot, i motsetning til</td></tr>
+        <tr><td>Når det handler om tid</td><td>da, når, mens, imens, innen, før, etter, så, deretter, samtidig, på den tiden</td></tr>
+        <tr><td>Når du viser til resultater og sammenhenger</td><td>for, fordi, så, da, derfor, slik at, hvis, dersom, altså, dermed, slik, på grunn av, årsaken til, med andre ord, nemlig</td></tr>
+        <tr><td>Når du ramser opp argumenter</td><td>for det første, for det andre, det viktigste er at, på den andre siden</td></tr>
+      </table>
+    </details>
+    <details>
+      <summary>Kildeliste og APA7 (fra kildekurset)</summary>
+      <p><strong>Underveis i teksten:</strong> Vis til kilden i den første setningen der du bruker den. Skriv etternavn, årstall og eventuelt sidetall i parentes, for eksempel <code>(Klungtveit, 2020, s. 214)</code>, eller med en henvisende frase, for eksempel <code>Ifølge Frønes (2006, s. 56)</code>.</p>
+      <p><strong>Direkte sitat:</strong> Skriv ordrett og bruk anførselstegn « ». <strong>Indirekte sitat:</strong> Skriv med egne ord, uten anførselstegn. Vis til kilden i begge tilfeller.</p>
+      <p><strong>Kildeliste:</strong> Du må alltid vise til kildene du har brukt. Listen skal samsvare med kildene du har vist til i teksten, og ikke ha med andre. Den står sist og ordnes alfabetisk etter etternavnet til forfatteren, eller etter tittelen hvis forfatteren er ukjent.</p>
+      <ul>
+        <li>Bok: <code>Etternavn, F. (Årstall). Tittel. Forlag.</code></li>
+        <li>Nettartikkel: <code>Etternavn, F. eller navn på nettside. (Årstall). Tittel. Hentet [dato] fra [lenke]</code></li>
+      </ul>
+      <p class="hint">Har du diktet fra en diktsamling, før opp diktsamlingen etter mønsteret for bok. Bruk navnet på nettsiden hvis siden ikke oppgir en forfatter. Er du i tvil, se kildekompasset.no.</p>
+    </details>
+  </section>
+
+  <section class="card skriv" aria-labelledby="skriv">
+    <h2 id="skriv">📝 Skriv diktanalysen</h2>
+    <label for="tittel">Overskrift</label>
+    <p class="hint">Passende og relevant. Ikke bruk oppgavenummeret eller oppgaveteksten som overskrift.</p>
+    <input id="tittel" class="tittelfelt" type="text" autocomplete="off" spellcheck="true" placeholder="Finn en god overskrift …">
+
+    <label for="tekst" style="margin-top:16px">Analysen din</label>
+    <p class="hint">Trykk Enter mellom avsnittene: innledning, motiv og tema, komposisjon, språklige virkemidler, eventuelt person- og miljøskildring, og avslutning.</p>
+    <textarea id="tekst" spellcheck="true" placeholder="Diktet «…» er skrevet av … og ble utgitt i diktsamlingen … i …"></textarea>
+    <div class="teller" aria-live="polite">Antall ord: <strong id="ordtall">0</strong> · Antall avsnitt: <strong id="avsnittall">0</strong></div>
+    <div class="kart" id="kart" aria-label="Avsnittene dine"></div>
+
+    <label for="kilder">Kildeliste</label>
+    <p class="hint">Én kilde per linje, ordnet alfabetisk. Husk diktet du analyserer.</p>
+    <textarea id="kilder" spellcheck="false" placeholder="Etternavn, F. (Årstall). Tittel. Forlag."></textarea>
+
+    <div class="knapper" style="margin-top:16px">
+      <button id="sjekkKnapp" type="button">✨ Sjekk analysen min</button>
+      <button id="kopierKnapp" class="sek" type="button">Kopier overskrift, tekst og kildeliste</button>
+      <button id="tomKnapp" class="sek" type="button">Begynn på nytt</button>
+    </div>
+  </section>
+
+  <section class="card tilbake" id="resultat" aria-live="polite" aria-labelledby="resTittel">
+    <h2 id="resTittel">💬 Tilbakemelding</h2>
+    <div id="resInnhold"></div>
+    <p class="hint" style="margin-top:12px">Sjekken ser bare etter om de riktige ordene, delene og formene er med. Den vurderer ikke hvor god tolkningen din er. Det gjør du sammen med læreren din.</p>
+  </section>
+
+  <section class="card huske" aria-labelledby="huske">
+    <h2 id="huske">✅ Huskeliste før du leverer</h2>
+    <p class="hint">Kryss av for deg selv. Ingenting blir lagret.</p>
+    <label><input type="checkbox"> Overskriften er passende og relevant, og den er ikke oppgavenummeret.</label>
+    <label><input type="checkbox"> Innledningen presenterer tittel, forfatter, når og hvor diktet ble publisert, og perioden.</label>
+    <label><input type="checkbox"> Jeg skriver kort om motivet og formulerer temaet.</label>
+    <label><input type="checkbox"> Jeg skriver om komposisjonen: stemmen, formen, strofer og verselinjer, oppbyggingen og rimene.</label>
+    <label><input type="checkbox"> Jeg trekker fram de viktigste virkemidlene, med eksempler fra diktet, og forklarer funksjonen deres.</label>
+    <label><input type="checkbox"> Hvis personer eller miljø er sentralt i diktet, karakteriserer jeg dem og forklarer funksjonen deres.</label>
+    <label><input type="checkbox"> Avslutningen samler tema og tolkning, kobler til virkemidlene og tar ikke inn nye momenter.</label>
+    <label><input type="checkbox"> Jeg viser hva jeg har funnet, i stedet for å si hva jeg personlig mener om diktet.</label>
+    <label><input type="checkbox"> Jeg bruker tekstbindere, så avsnittene og setningene henger sammen.</label>
+    <label><input type="checkbox"> Sitatene står i anførselstegn « », og jeg viser til kildene etter APA7 i teksten og i kildelisten.</label>
+    <label><input type="checkbox"> Jeg har lest gjennom og rettet språket, og jeg har skrevet på riktig målform.</label>
+  </section>
+
+  <section class="card maal" aria-labelledby="maal">
+    <h2 id="maal">🧭 Dette øver du på (kompetansemål etter vg3)</h2>
+    <ul>
+      <li>analysere og tolke romaner, noveller, drama, lyrikk og sakprosa på bokmål og nynorsk fra 1850 til i dag og reflektere over tekstene i lys av den kulturhistoriske konteksten og egen samtid</li>
+      <li>utforske og reflektere over hvordan tekster fra den realistiske og den modernistiske tradisjonen framstiller menneske, natur og samfunn</li>
+      <li>skrive litterære tolkninger og sammenligninger</li>
+      <li>mestre språklige formkrav på hovedmål og sidemål og skrive tekster med etterrettelig kildebruk og et presist og nyansert språk</li>
+    </ul>
+    <p class="hint">Kjerneelementer: Tekst i kontekst, Skriftlig tekstskaping og Språket som system og mulighet.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Skriveverksted laget av Silja Nordvik. Spørsmålene, oppbyggingen og tekstbinderne bygger på «Skriveramme – Diktanalyse». APA7-påminnelsen bygger på «Kurs i kildebruk og kildehenvisning» (Kildekurs, elevversjon).</p>
+</footer>
+<script>
+(function () {
+  "use strict";
+
+  // Innstillinger som læreren kan justere
+  const MIN_AVSNITT = 5;          // innledning, motiv og tema, komposisjon, virkemidler, avslutning
+  const MAKS_TITTEL_ORD = 10;
+  const DELNAVN = ["Motiv og tema", "Komposisjon", "Virkemidler"];
+
+  // Ordlister (bokmål og nynorsk). Bygger på «Skriveramme – Diktanalyse».
+  const TEMAORD = ["tema", "hovudtema", "hovedtema", "handler om", "handlar om", "dreier seg om", "dreiar seg om"];
+  const MOTIVORD = ["motiv", "beskriv", "skildrar", "skildrer", "konkrete innhald", "konkrete innhold"];
+  const PRESENTASJONSORD = ["skrevet av", "skriven av", "skrive av", "forfatter", "forfattar", "diktar", "dikter", "lyriker", "lyrikar"];
+  const PUBLISERINGSORD = ["diktsamling", "samling", "utgitt", "utgjeven", "utgjeve", "gitt ut", "gav ut", "ga ut", "publisert", "utkom", "kom ut"];
+  // Perioder (fra kompetansemålene)
+  const PERIODEORD = ["periode", "epoke", "litteraturhistori", "romantikk", "romantisk", "nasjonalromantikk", "nasjonalromantisk",
+                      "realisme", "realist", "nyrealis", "modernism", "modernist", "samtid"];
+  const PERIODE_RE = /\b1[5-9]\d0-tal(?:et|let)?\b|\b20\d0-tal(?:et|let)?\b/i;
+  const KOMPORD = ["komposisjon", "oppbygging", "oppbygnad", "bygd opp", "bygt opp", "lyrisk jeg", "lyriske jeget", "lyriske eg", "lyrisk eg", "stemmen", "stemma", "strofe", "strofer", "verselinje",
+                   "verselinjer", "verset", "versa", "versene", "rimord", "rimmønster", "rimer", "rimar", "rimene", "rima", "enderim", "bokstavrim", "parrim", "kryssrim", "omsluttende rim", "omsluttande rim", "balladerim", "rytme",
+                   "fri form", "frie vers", "tradisjonell", "modernistisk", "tegnsetting", "teiknsetjing", "kronologisk", "utvikling", "brudd", "brot", "overrask"];
+  const VIRKEMIDDELORD = ["virkemid", "verkemid", "metafor", "sammenligning", "samanlikning", "gjentakelse", "gjentaking", "gjentak", "kontrast", "besjel", "personifi",
+                          "symbol", "allusjon", "bildebruk", "biletbruk", "språklige bilde", "språklege bilete", "assosiasjon", "ordvalg", "ordval",
+                          "dialekt", "sosiolekt", "etnolekt", "høystil", "lavstil", "bokstavrim"];
+  const FUNKSJONORD = ["funksjon", "effekt", "får fram", "får frem", "understrek", "forsterk", "bidrar til", "bidreg til", "er med på", "gjør at", "gjer at",
+                       "skaper", "skapar", "symbol på", "viser", "får leseren", "får lesaren"];
+  const PERSONMILJOORD = ["personskildr", "miljøskildr", "miljøet", "miljø", "karakteris", "personen", "personene", "personane"];
+  const TOLKORD = ["tolk", "kan forstås", "kan forståast", "kan lese", "kan lesast", "kan leses", "flere måter", "fleire måtar", "i dag", "vår tid", "samtid", "sluttpoeng"];
+  const MENEORD = ["jeg synes", "jeg syns", "eg synest", "eg syns", "jeg mener", "eg meiner", "jeg likte", "eg likte", "jeg liker", "eg likar", "etter min mening", "etter mi meining",
+                   "personlig synes", "jeg elsker", "eg elskar"];
+  // Tekstbindere fra skriverammen. De aller vanligste småordene (og, for, så, da, når, før, etter) teller ikke, fordi de nesten alltid står i en tekst.
+  const BINDERE = {
+    "tilleggsinformasjon": ["videre", "forresten", "dessuten", "dessutan", "for eksempel", "til dømes", "i tillegg"],
+    "kontraster": ["men", "enda", "selv om", "sjølv om", "derimot", "på tross av", "likevel", "i stedet for", "i staden for", "tvert imot", "i motsetning til"],
+    "tid": ["mens", "medan", "imens", "innen", "deretter", "samtidig", "på den tiden"],
+    "resultater og sammenhenger": ["fordi", "derfor", "difor", "slik at", "hvis", "viss", "dersom", "altså", "dermed", "på grunn av", "årsaken til", "med andre ord", "nemleg", "nemlig"],
+    "oppramsing": ["for det første", "for det andre", "det viktigste er at", "på den andre siden", "for det fyrste", "på den andre sida"]
+  };
+
+  const tittelEl = document.getElementById("tittel");
+  const tekstEl = document.getElementById("tekst");
+  const kilderEl = document.getElementById("kilder");
+  const ordtallEl = document.getElementById("ordtall");
+  const avsnittallEl = document.getElementById("avsnittall");
+  const resultatEl = document.getElementById("resultat");
+  const resInnhold = document.getElementById("resInnhold");
+  const kartEl = document.getElementById("kart");
+
+  const lav = s => s.toLocaleLowerCase("nb");
+  const reEsc = o => o.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+  function telOrd(t) {
+    const ord = t.trim().match(/[\p{L}\p{N}]+(?:[-'’][\p{L}\p{N}]+)*/gu);
+    return ord ? ord.length : 0;
+  }
+
+  function avsnitt(t) {
+    return t.split(/\r?\n/).map(a => a.trim()).filter(a => a);
+  }
+
+  function esc(s) {
+    return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  function navnPaa(i, antall) {
+    if (i === 0) return "Innledning";
+    if (i === antall - 1) return "Avslutning";
+    return DELNAVN[i - 1] || ("Hoveddel " + i);
+  }
+
+  function oppdaterKart() {
+    const a = avsnitt(tekstEl.value);
+    const vis = Math.max(MIN_AVSNITT, a.length);
+    let html = "";
+    for (let i = 0; i < vis; i++) {
+      const n = a[i] ? telOrd(a[i]) : 0;
+      html += '<div class="' + (a[i] ? "" : "mangler") + '"><strong>' + navnPaa(i, vis) + "</strong>" + n + " ord" +
+              '<div class="bar"><span style="width:' + Math.min(100, n / 80 * 100) + '%"></span></div></div>';
+    }
+    kartEl.innerHTML = html;
+  }
+
+  function oppdaterTeller() {
+    ordtallEl.textContent = telOrd(tekstEl.value);
+    avsnittallEl.textContent = avsnitt(tekstEl.value).length;
+    oppdaterKart();
+  }
+  tekstEl.addEventListener("input", oppdaterTeller);
+
+  // Finner ord som begynner med en av ordbegynnelsene i lista
+  function finnOrd(t, liste) {
+    const l = lav(t);
+    const funnet = [];
+    for (const o of liste) {
+      const m = l.match(new RegExp("(?<![\\p{L}])" + reEsc(o) + "[\\p{L}]*", "u"));
+      if (m && !funnet.includes(m[0])) funnet.push(m[0]);
+    }
+    return funnet;
+  }
+
+  // Finner hele ord eller faste uttrykk (ikke som del av et lengre ord)
+  function finnHele(t, liste) {
+    const l = lav(t);
+    return liste.filter(o => new RegExp("(?<![\\p{L}])" + reEsc(o) + "(?![\\p{L}])", "u").test(l));
+  }
+
+  // Virkemiddelord skal også treffe inne i sammensetninger som «kontrastbruk» og «fargesymbolikk»
+  function finnVirkemidler(t) {
+    const l = lav(t);
+    const funnet = [];
+    for (const o of VIRKEMIDDELORD) {
+      const m = l.match(new RegExp("[\\p{L}]*" + reEsc(o) + "[\\p{L}]*", "u"));
+      if (m && !funnet.includes(m[0])) funnet.push(m[0]);
+    }
+    return funnet;
+  }
+
+  function finnSitater(t) {
+    return t.match(/«[^«»]{2,}»|"[^"]{2,}"|“[^“”]{2,}”/g) || [];
+  }
+
+  // Henvisninger i teksten: (Etternavn, 2020), (Etternavn, 2020, s. 12), Etternavn (2020), (NRK, u.å.)
+  const AAR = "(?:\\d{4}[a-z]?|u\\.\\s?å\\.)";
+  const SIDE = "(?:,\\s*s\\.\\s*\\d+(?:\\s*[-–]\\s*\\d+)?)?";
+  const reParentes = new RegExp("\\(([^()]*?[\\p{L}][^()]*?),\\s*(" + AAR + ")" + SIDE + "\\)", "gu");
+  const reFrase = new RegExp("(\\p{Lu}[\\p{L}\\-]+(?:\\s+(?:&|og)\\s+\\p{Lu}[\\p{L}\\-]+)?(?:\\s+mfl\\.)?)\\s+\\((" + AAR + ")" + SIDE + "\\)", "gu");
+  const reNestenRiktig = /\((\p{Lu}[\p{L}\-]+)\s+(\d{4})\)/gu;
+
+  function forsteNavn(s) {
+    const m = s.trim().match(/\p{L}[\p{L}\-]*/u);
+    return m ? m[0] : "";
+  }
+
+  function finnHenvisninger(t) {
+    const liste = [];
+    let m;
+    reParentes.lastIndex = 0;
+    while ((m = reParentes.exec(t))) {
+      const navnDel = m[1].replace(/^(?:se|jf\.|ifølge)\s+/i, "");
+      liste.push({ hel: m[0], navn: forsteNavn(navnDel), aar: m[2] });
+    }
+    reFrase.lastIndex = 0;
+    while ((m = reFrase.exec(t))) {
+      liste.push({ hel: m[0], navn: forsteNavn(m[1]), aar: m[2] });
+    }
+    return liste;
+  }
+
+  function finnNestenRiktige(t) {
+    const liste = [];
+    let m;
+    reNestenRiktig.lastIndex = 0;
+    while ((m = reNestenRiktig.exec(t))) liste.push(m[0]);
+    return liste;
+  }
+
+  function lesKildeliste(t) {
+    const linjer = t.split(/\r?\n/);
+    const oppf = [];
+    for (const raw of linjer) {
+      const l = raw.trim();
+      if (!l) continue;
+      if (/^(kildeliste|litteraturliste|referanseliste|bibliografi)\s*:?\s*$/i.test(l)) continue;
+      if (oppf.length && (/^(https?:\/\/|www\.)/i.test(l) || /^\s/.test(raw))) {
+        oppf[oppf.length - 1] += " " + l;
+      } else {
+        oppf.push(l);
+      }
+    }
+    return oppf;
+  }
+
+  function sjekkOppforing(o) {
+    const feil = [];
+    if (!/^\p{Lu}/u.test(o)) feil.push("bør begynne med etternavnet til forfatteren (eller navnet på nettsiden) med stor forbokstav");
+    if (!new RegExp("\\(\\s*(?:\\d{4}[a-z]?|u\\.\\s?å\\.)").test(o)) feil.push("mangler årstall i parentes, for eksempel (2020) eller (u.å.)");
+    const nett = /(https?:\/\/|www\.)/i.test(o);
+    if (nett && !/hentet/i.test(o)) feil.push("er en nettkilde og mangler lesedato, for eksempel «Hentet 10. september 2024 fra …»");
+    if (!nett && /\(\s*\d{4}/.test(o)) {
+      const etterAar = o.split(/\)\.?/).slice(1).join(")").trim();
+      if (etterAar.length < 3) feil.push("mangler tittel etter årstallet");
+    }
+    return feil;
+  }
+
+  function linje(status, tittel, html) {
+    const ikon = { ok: "✓", delvis: "➜", nei: "✎", info: "i" }[status];
+    const tekst = { ok: "På plass", delvis: "Nesten der", nei: "Neste steg", info: "Valgfritt" }[status];
+    return '<div class="sjekk ' + status + '"><div class="ikon" aria-label="' + tekst + '">' + ikon + '</div><div><h3>' + tittel + '</h3>' + html + '</div></div>';
+  }
+
+  const vis = a => a.map(x => "<code>" + esc(x) + "</code>").join(", ");
+  const ramsOpp = a => a.join(", ").replace(/, ([^,]*)$/, " og $1");
+
+  function sjekk() {
+    const tittel = tittelEl.value.trim();
+    const t = tekstEl.value;
+    const k = kilderEl.value;
+    const a = avsnitt(t);
+    const deler = [];
+    let antallOk = 0;
+    const totalt = 11;
+
+    // 1. Struktur
+    if (a.length >= MIN_AVSNITT) {
+      deler.push(linje("ok", "Struktur", "<p>Bra jobba! Du har " + a.length + " avsnitt: innledning, " + (a.length - 2) + " avsnitt i hoveddelen og avslutning.</p>")); antallOk++;
+    } else if (a.length === 0) {
+      deler.push(linje("nei", "Struktur", "<p>Her er det bare å sette i gang! Skriv innledning, minst tre avsnitt i hoveddelen (motiv og tema, komposisjon og språklige virkemidler) og avslutning. Trykk Enter mellom hvert avsnitt.</p>"));
+    } else {
+      deler.push(linje("delvis", "Struktur", "<p>Sjekken finner " + a.length + " avsnitt. En diktanalyse her skal ha minst " + MIN_AVSNITT + ": innledning, motiv og tema, komposisjon, språklige virkemidler og avslutning. Har du trykket Enter mellom avsnittene?</p>"));
+    }
+
+    // 2. Overskrift
+    const nt = telOrd(tittel);
+    if (!tittel) {
+      deler.push(linje("nei", "Overskrift", "<p>Neste steg: gi analysen en passende og relevant overskrift.</p>"));
+    } else if (/^(oppgave|oppg\.?)\s*\d/i.test(tittel) || /^\d+[a-z]?\)?$/i.test(tittel)) {
+      deler.push(linje("delvis", "Overskrift", "<p>Overskriften ser ut som et oppgavenummer. Finn heller en passende og relevant overskrift.</p>"));
+    } else if (nt > MAKS_TITTEL_ORD) {
+      deler.push(linje("delvis", "Overskrift", "<p>Du har en overskrift, fint! Den har " + nt + " ord. Kan den bli kortere og mer treffende?</p>"));
+    } else {
+      deler.push(linje("ok", "Overskrift", "<p>Du har en overskrift: <strong>" + esc(tittel) + "</strong>. Sjekk selv at den passer til innholdet.</p>")); antallOk++;
+    }
+
+    // 3. Innledning: tittel, forfatter, publisering og periode
+    const inn = a[0] || "";
+    const mangler = [];
+    if (!/dikt/i.test(inn)) mangler.push("at det er et dikt");
+    if (!/«[^«»]+»/.test(inn)) mangler.push("tittelen på diktet i anførselstegn « »");
+    if (!finnOrd(inn, PRESENTASJONSORD).length) mangler.push("hvem som har skrevet det");
+    if (!finnOrd(inn, PUBLISERINGSORD).length && !/\b(1[5-9]\d\d|20\d\d)\b/.test(inn)) mangler.push("når og hvor det ble publisert (hvilken diktsamling)");
+    if (!finnOrd(inn, PERIODEORD).length && !PERIODE_RE.test(inn)) mangler.push("hva som kjennetegner perioden diktet ble skrevet i");
+    if (!inn) {
+      deler.push(linje("nei", "Innledning", "<p>Neste steg: start med å presentere diktet, for eksempel <em>Diktet «…» er skrevet av … og ble utgitt i diktsamlingen … i …</em></p>"));
+    } else if (!mangler.length) {
+      deler.push(linje("ok", "Innledning", "<p>Flott! Innledningen presenterer diktet, forfatteren, publiseringen og perioden.</p>")); antallOk++;
+    } else {
+      deler.push(linje("delvis", "Innledning", "<p>God start! Innledningen kan også få med " + ramsOpp(mangler) + ".</p>"));
+    }
+
+    // 4. Motiv og tema
+    const motiv = finnOrd(t, MOTIVORD);
+    const tema = finnOrd(t, TEMAORD);
+    if (motiv.length && tema.length) { deler.push(linje("ok", "Motiv og tema", "<p>Fint! Du skriver om både motivet og temaet: " + vis(motiv.concat(tema)) + ".</p>")); antallOk++; }
+    else if (tema.length) deler.push(linje("delvis", "Motiv og tema", "<p>Du skriver om temaet, bra! Skriv også om <strong>motivet</strong>, altså det konkrete innholdet: Hva beskrives i diktet? Er det en opplevelse, en situasjon, et sted, personer eller en stemning?</p>"));
+    else if (motiv.length) deler.push(linje("delvis", "Motiv og tema", "<p>Du skriver om motivet, bra! Formuler også <strong>temaet</strong>, for eksempel <em>Temaet i diktet kan være …</em> Du kan vente med å gå i dybden til avslutningen.</p>"));
+    else deler.push(linje("nei", "Motiv og tema", "<p>Neste steg: fortell kort hva diktet handler om. Hva er motivet, det konkrete innholdet? Er diktet episk og fortellende, eller handler det om et øyeblikk eller en stemning? Formuler så temaet.</p>"));
+
+    // 5. Komposisjon
+    const komp = finnOrd(t, KOMPORD);
+    if (komp.length >= 3) { deler.push(linje("ok", "Komposisjon", "<p>Bra! Du skriver om hvordan diktet er bygd opp: " + vis(komp) + ".</p>")); antallOk++; }
+    else if (komp.length) deler.push(linje("delvis", "Komposisjon", "<p>Du er i gang med komposisjonen: " + vis(komp) + ". Skriv mer: Hvem er stemmen i diktet? Er formen tradisjonell eller modernistisk? Hvor mange strofer og verselinjer er det? Hvilke rim og hvilket rimmønster finner du?</p>"));
+    else deler.push(linje("nei", "Komposisjon", "<p>Neste steg: skriv om komposisjonen. Se på det lyriske jeget, formen (tradisjonell eller fri), strofer og verselinjer, tegnsetting, hvordan innholdet er bygd opp, og rim (parrim, kryssrim, omsluttende rim, balladerim).</p>"));
+
+    // 6. Språklige virkemidler med eksempel og funksjon
+    const vm = finnVirkemidler(t);
+    const sit = finnSitater(a.slice(1).join("\n"));
+    const fun = finnOrd(t, FUNKSJONORD);
+    if (vm.length && sit.length && fun.length) { deler.push(linje("ok", "Språklige virkemidler", "<p>Supert! Du skriver om virkemidler (" + vis(vm) + "), bruker " + sit.length + " eksempel" + (sit.length > 1 ? "er" : "") + " fra diktet og forklarer funksjonen.</p>")); antallOk++; }
+    else if (vm.length || sit.length) {
+      const m2 = [];
+      if (!vm.length) m2.push("si hvilket virkemiddel eksempelet viser, for eksempel <em>metafor, sammenligning, besjeling, symbol, gjentakelse</em> eller <em>kontrast</em>");
+      if (!sit.length) m2.push("ta med et eksempel fra diktet i anførselstegn « »");
+      if (!fun.length) m2.push("forklare <strong>funksjonen</strong>: hvordan er virkemiddelet med på å få fram temaet?");
+      deler.push(linje("delvis", "Språklige virkemidler", "<p>" + (vm.length ? "Du skriver om virkemidler: " + vis(vm) + ". " : "Du har eksempler fra diktet, fint! ") + "Neste steg er å " + ramsOpp(m2) + "</p>"));
+    }
+    else deler.push(linje("nei", "Språklige virkemidler", "<p>Neste steg: trekk fram de viktigste virkemidlene, med et eksempel fra diktet, og forklar funksjonen. Se etter <em>symboler, metaforer, sammenligninger, besjeling, personifikasjon, allusjoner, gjentakelser, kontraster</em> og <em>ordvalg</em>.</p>"));
+
+    // 7. Person- og miljøskildring (valgfritt, teller ikke)
+    const pm = finnOrd(t, PERSONMILJOORD);
+    if (pm.length) deler.push(linje("ok", "Person- og miljøskildring", "<p>Du skriver om personer eller miljø: " + vis(pm) + ". Husk å forklare hvilken funksjon de har i diktet.</p>"));
+    else deler.push(linje("info", "Person- og miljøskildring <span class=\"valgfri\">(valgfritt)</span>", "<p>Sjekken finner ikke person- eller miljøskildring. Det er helt greit hvis personer og miljø ikke er sentralt i diktet. Er de det, karakteriser dem og forklar funksjonen deres.</p>"));
+
+    // 8. Avslutning: tema og tolkning
+    const slutt = a.length >= 3 ? a[a.length - 1] : "";
+    const sluttTema = finnOrd(slutt, TEMAORD).length > 0;
+    const sluttTolk = finnOrd(slutt, TOLKORD).length > 0;
+    if (!slutt) deler.push(linje("nei", "Avslutning: tema og tolkning", "<p>Neste steg: skriv en avslutning som samler tema og tolkning. Koble temaet til virkemidlene du har vist, og avslutt med et sluttpoeng med snert.</p>"));
+    else if (sluttTema && sluttTolk) { deler.push(linje("ok", "Avslutning: tema og tolkning", "<p>Fint! Avslutningen samler tema og tolkning. Sjekk selv at du ikke tar inn nye momenter, og at du kobler til virkemidlene fra hoveddelen.</p>")); antallOk++; }
+    else deler.push(linje("delvis", "Avslutning: tema og tolkning", "<p>Du har en avslutning. Den kan også " + (sluttTema ? "" : "si hva hovedtemaet er" + (sluttTolk ? "" : ", og ")) + (sluttTolk ? "" : "vise hvordan diktet kan tolkes, gjerne på flere måter") + ". Koble temaet til virkemidlene du har trukket fram.</p>"));
+
+    // 9. Vis, ikke men
+    const mene = finnHele(t, MENEORD);
+    if (!t.trim()) deler.push(linje("nei", "Vis, ikke men", "<p>Når du skriver: hold deg selv utenfor teksten, og vis hva du har funnet i diktet.</p>"));
+    else if (mene.length) deler.push(linje("delvis", "Vis, ikke men", "<p>Du skriver " + vis(mene) + ". I artikkelsjangeren skal du <strong>vise</strong>, ikke mene. Ellers kan analysen bikke over i en anmeldelse. Skriv heller hva du har funnet i diktet.</p>"));
+    else { deler.push(linje("ok", "Vis, ikke men", "<p>Bra! Sjekken finner ingen personlige meninger om diktet. Du viser hva du har funnet.</p>")); antallOk++; }
+
+    // 10. Tekstbindere
+    const brukt = [];
+    const typer = [];
+    for (const [type, liste] of Object.entries(BINDERE)) {
+      const f = finnHele(t, liste);
+      if (f.length) { typer.push(type); f.forEach(x => { if (!brukt.includes(x)) brukt.push(x); }); }
+    }
+    if (typer.length >= 3) { deler.push(linje("ok", "Tekstbindere", "<p>Bra flyt! Du bruker tekstbindere av flere slag: " + vis(brukt) + ".</p>")); antallOk++; }
+    else if (typer.length) deler.push(linje("delvis", "Tekstbindere", "<p>Du bruker tekstbindere (" + vis(brukt) + "), fint! Prøv flere slag, for eksempel <em>dessuten, derimot, derfor, samtidig, med andre ord</em>. Se listen over vanlige tekstbindere.</p>"));
+    else deler.push(linje("nei", "Tekstbindere", "<p>Neste steg: bind setningene og avsnittene sammen med tekstbindere, for eksempel <em>i tillegg, derimot, deretter, derfor</em> og <em>for det første</em>.</p>"));
+
+    // 11. Kildehenvisning i teksten
+    const henv = finnHenvisninger(t);
+    const nesten = finnNestenRiktige(t);
+    if (henv.length) {
+      deler.push(linje("ok", "Kildehenvisning i teksten (APA7)", "<p>Fint! Du viser til kilden: " + vis(henv.map(h => h.hel)) + "</p>")); antallOk++;
+    } else if (nesten.length) {
+      deler.push(linje("delvis", "Kildehenvisning i teksten (APA7)", "<p>Nesten! Du har " + vis(nesten) + ". I APA7 skal det være komma mellom navn og årstall, for eksempel <code>(Frønes, 2006)</code>.</p>"));
+    } else {
+      deler.push(linje("nei", "Kildehenvisning i teksten (APA7)", "<p>Neste steg: vis til diktet og andre kilder i teksten, for eksempel <code>(Etternavn, 2020, s. 12)</code> etter et sitat, eller <code>Ifølge Etternavn (2020)</code>.</p>"));
+    }
+
+    // 12. Kildeliste
+    const oppf = lesKildeliste(k);
+    if (!oppf.length) {
+      deler.push(linje("nei", "Kildeliste (APA7)", "<p>Neste steg: før opp kildene du har vist til i boksen for kildeliste. Husk diktet du analyserer.</p>"));
+    } else {
+      const merknader = [];
+      oppf.forEach((o, i) => {
+        const f = sjekkOppforing(o);
+        if (f.length) merknader.push("Kilde " + (i + 1) + " (<code>" + esc(o.slice(0, 40)) + (o.length > 40 ? "…" : "") + "</code>) " + f.join(", og "));
+      });
+      for (let i = 1; i < oppf.length; i++) {
+        if (oppf[i - 1].localeCompare(oppf[i], "nb", { sensitivity: "base" }) > 0) { merknader.push("Kildene står ikke i alfabetisk rekkefølge etter etternavn."); break; }
+      }
+      const listeNavn = oppf.map(o => lav(forsteNavn(o)));
+      const tekstNavn = [...new Set(henv.map(h => lav(h.navn)))];
+      const manglerIListe = tekstNavn.filter(x => x && !listeNavn.includes(x));
+      const ikkeBrukt = oppf.filter((o, i) => tekstNavn.length && !tekstNavn.includes(listeNavn[i]));
+      if (!henv.length) merknader.push("Du har kildeliste, men ingen henvisning til kilden i selve teksten ennå.");
+      if (manglerIListe.length) merknader.push("Du viser til " + vis(manglerIListe) + " i teksten, men finner ikke kilden i kildelisten.");
+      if (ikkeBrukt.length) merknader.push("Kildelisten har kilder du ikke viser til i teksten: " + vis(ikkeBrukt.map(forsteNavn)) + ". Kildelisten skal bare ha kildene du har brukt.");
+      if (!merknader.length) { deler.push(linje("ok", "Kildeliste (APA7)", "<p>Ryddig! Kildelisten har " + oppf.length + " kilde" + (oppf.length > 1 ? "r" : "") + " og stemmer med henvisningene i teksten.</p>")); antallOk++; }
+      else deler.push(linje("delvis", "Kildeliste (APA7)", "<p>Godt at du har med kildeliste! Litt å pusse på:</p><ul>" + merknader.map(m => "<li>" + m + "</li>").join("") + "</ul>"));
+    }
+
+    let oppsum;
+    if (antallOk === totalt) oppsum = "🎉 Fantastisk! Alle " + totalt + " punktene er på plass. Les oppgaveteksten en gang til og sjekk at du har svart på det den spør etter.";
+    else if (antallOk >= 8) oppsum = "🌟 Kjempebra! " + antallOk + " av " + totalt + " punkter er på plass. Du er nesten i mål.";
+    else if (antallOk >= 1) oppsum = "👍 Godt i gang! " + antallOk + " av " + totalt + " punkter er på plass. Her er neste steg:";
+    else oppsum = "🚀 Klar, ferdig, skriv! Her er punktene du kan jobbe med:";
+    const poeng = '<div class="poeng" aria-hidden="true">' + Array.from({ length: totalt }, (_, i) => '<span class="' + (i < antallOk ? "pa" : "") + '"></span>').join("") + "</div>";
+    resInnhold.innerHTML = '<p class="oppsum' + (antallOk === totalt ? " alt" : "") + '">' + oppsum + "</p>" + poeng + deler.join("");
+    resultatEl.style.display = "block";
+    resultatEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  document.getElementById("sjekkKnapp").addEventListener("click", sjekk);
+
+  document.getElementById("kopierKnapp").addEventListener("click", async function () {
+    const alt = tittelEl.value.trim() + "\n\n" + tekstEl.value.trim() + "\n\nKildeliste:\n" + kilderEl.value.trim();
+    try { await navigator.clipboard.writeText(alt); this.textContent = "Kopiert!"; }
+    catch (e) { tekstEl.select(); this.textContent = "Marker og kopier selv (Ctrl+C)"; }
+    setTimeout(() => { this.textContent = "Kopier overskrift, tekst og kildeliste"; }, 2500);
+  });
+
+  document.getElementById("tomKnapp").addEventListener("click", function () {
+    if (this.dataset.bekreft !== "ja") {
+      this.dataset.bekreft = "ja"; this.textContent = "Trykk igjen for å slette";
+      setTimeout(() => { this.dataset.bekreft = ""; this.textContent = "Begynn på nytt"; }, 3000);
+      return;
+    }
+    tittelEl.value = ""; tekstEl.value = ""; kilderEl.value = ""; oppdaterTeller();
+    resultatEl.style.display = "none"; this.dataset.bekreft = ""; this.textContent = "Begynn på nytt";
+  });
+
+  window.addEventListener("beforeunload", function (e) {
+    if (tittelEl.value.trim() || tekstEl.value.trim() || kilderEl.value.trim()) { e.preventDefault(); e.returnValue = ""; }
+  });
+
+  oppdaterKart();
+})();
+</script>
+</body>
+</html>
