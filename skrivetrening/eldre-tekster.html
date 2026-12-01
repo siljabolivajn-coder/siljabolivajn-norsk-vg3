@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Siden får ikke lov til å sende noe ut av nettleseren. All sjekk skjer lokalt, og ingenting blir lagret. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'">
+<meta name="author" content="Silja Nordvik">
+<title>Leseverksted: Å lese eldre tekster – Silja Nordvik</title>
+<style>
+  :root { --bg:#fbf6ec; --card:#fff; --ink:#2a2620; --muted:#6a6155; --accent:#8a5a2b; --accent2:#c0782f;
+          --blaa:#2f7de1; --gronn:#16a374; --rosa:#e2457f; --oransje:#f08a24; --lilla:#8b5cf6;
+          --ok:#16a374; --okbg:#e7f8f0; --nei:#e2457f; --neibg:#fdecf2; --delvis:#d9822b; --delvisbg:#fff3e2; --line:#eee3d0; --lys:#fbf5ea; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); line-height:1.55;
+         background-image: radial-gradient(circle at 8% 12%, #f6e3c6 0, transparent 28%), radial-gradient(circle at 92% 30%, #efe1ff 0, transparent 30%), radial-gradient(circle at 15% 85%, #dff3ea 0, transparent 28%); background-attachment: fixed; }
+  header { background: linear-gradient(120deg, #6b4423 0%, #b8742d 55%, #8b5cf6 100%); color:#fff; padding: 36px 20px 30px; margin-bottom: 26px; box-shadow: 0 6px 24px rgba(107,68,35,.25); }
+  .hode, main, footer { max-width: 880px; margin: 0 auto; }
+  main, footer { padding: 0 20px; }
+  .tilbakelenke { color:#fff3e0; font-weight:600; text-decoration:none; display:inline-block; margin-bottom:10px; }
+  .tilbakelenke:hover { text-decoration: underline; }
+  h1 { font-size: 2rem; margin: 0 0 6px; }
+  .byline { margin: 0 0 14px; opacity: .95; }
+  .velkommen { margin: 0; font-size: 1.08rem; max-width: 640px; }
+  .merker { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+  .merke { background: rgba(255,255,255,.22); border: 1px solid rgba(255,255,255,.5); padding: 4px 12px; border-radius: 999px; font-weight: 600; font-size: .92rem; }
+  .hero { margin: 20px 0 0; }
+  .hero svg { display:block; width:100%; height:auto; border-radius: 16px; border: 4px solid rgba(255,255,255,.7); box-shadow: 0 10px 30px rgba(60,30,10,.3); }
+  h2 { font-size: 1.3rem; margin: 0 0 10px; }
+  h3 { font-size: 1.05rem; margin: 16px 0 6px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; margin-bottom: 22px; box-shadow: 0 4px 16px rgba(100,70,30,.07); border-top: 6px solid var(--accent); }
+  .card.c1 { border-top-color: var(--blaa); } .card.c2 { border-top-color: var(--gronn); } .card.c3 { border-top-color: var(--rosa); }
+  .card.c4 { border-top-color: var(--oransje); } .card.c5 { border-top-color: var(--lilla); } .card.c6 { border-top-color: var(--accent2); }
+  .oppgnr { display:inline-block; background: var(--accent); color:#fff; border-radius: 999px; padding: 1px 12px; font-size: .85rem; font-weight: 700; margin-bottom: 6px; }
+  ul, ol { padding-left: 1.3em; margin: 6px 0; }
+  li { margin: 3px 0; }
+  .hint { color: var(--muted); font-size: .93rem; margin: 4px 0 8px; }
+  .personvern { font-size: .93rem; background: #eefaf5; border-left: 4px solid var(--gronn); padding: 10px 12px; border-radius: 8px; margin-top: 12px; }
+  details { margin-top: 10px; background: var(--lys); border-radius: 12px; padding: 10px 14px; }
+  summary { cursor: pointer; font-weight: 700; color: var(--accent); }
+  .tips { counter-reset: tips; list-style: none; padding: 0; display:grid; gap: 8px; }
+  .tips li { counter-increment: tips; background: var(--lys); border-radius: 12px; padding: 10px 14px 10px 52px; position: relative; margin: 0; }
+  .tips li::before { content: counter(tips); position:absolute; left: 12px; top: 9px; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color:#fff; font-weight:700; display:grid; place-items:center; }
+  .tekstboks { display:grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 12px 0; }
+  .gammel { font-family: Georgia, "Times New Roman", serif; background: #fffaf0; border: 1px solid #ecdcbf; border-radius: 12px; padding: 14px 18px; white-space: pre-line; font-size: 1.05rem; line-height: 1.6; }
+  .gammel .nr { color: var(--muted); font-family: system-ui, sans-serif; font-size: .85rem; font-weight: 700; display:block; margin-top: 4px; }
+  .ordliste { background: var(--lys); border-radius: 12px; padding: 12px 16px; font-size: .95rem; }
+  .ordliste dt { font-weight: 700; } .ordliste dd { margin: 0 0 8px; }
+  .kilde { font-size: .85rem; color: var(--muted); margin-top: 4px; }
+  .quiz { display:grid; gap: 8px; margin: 10px 0; }
+  .qrad { display:grid; grid-template-columns: 1fr auto; gap: 10px; align-items:center; background: var(--lys); border-radius: 12px; padding: 10px 14px; border: 2px solid transparent; }
+  .qrad.ok { background: var(--okbg); border-color: var(--ok); } .qrad.nei { background: var(--neibg); border-color: var(--nei); }
+  .qrad .tilbake { grid-column: 1 / -1; font-size: .9rem; margin: 0; }
+  .qrad .tilbake:empty { display:none; }
+  .gammelord { font-family: Georgia, serif; font-weight: 700; font-size: 1.05rem; }
+  select, input[type=text] { font: inherit; padding: 7px 10px; border: 2px solid var(--line); border-radius: 10px; background:#fff; min-width: 180px; }
+  select:focus, input[type=text]:focus, textarea:focus { outline:none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(138,90,43,.15); }
+  textarea { width:100%; font: inherit; font-size: 1rem; padding: 12px; border:2px solid var(--line); border-radius: 12px; resize: vertical; background:#fffdfa; min-height: 110px; }
+  textarea.stor { min-height: 200px; }
+  label.felt { font-weight: 600; display:block; margin: 12px 0 6px; }
+  button { font: inherit; font-weight: 700; padding: 10px 18px; border-radius: 999px; border: 2px solid var(--accent); background: linear-gradient(120deg, #8a5a2b, #c0782f); color:#fff; cursor:pointer; box-shadow: 0 4px 12px rgba(138,90,43,.25); transition: transform .1s; }
+  button:hover { transform: translateY(-1px); }
+  button.sek { background:#fff; color: var(--accent); box-shadow:none; }
+  button:focus-visible { outline: 3px solid #f1cf9f; outline-offset: 2px; }
+  .knapper { display:flex; gap:10px; flex-wrap:wrap; margin-top: 10px; }
+  .resultat { font-weight: 700; margin: 10px 0 0; }
+  .resultat.ok { color: var(--ok); }
+  .melding { display:none; margin-top: 10px; padding: 12px 14px; border-radius: 12px; background: var(--delvisbg); }
+  .melding.vis { display:block; }
+  .melding.ok { background: var(--okbg); }
+  .modell { display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 10px 0; }
+  .modell > div { border-radius: 12px; padding: 12px 14px; background: var(--lys); }
+  .modell strong { display:block; font-size: 1.05rem; margin-bottom: 4px; }
+  .modell ul { font-size: .93rem; }
+  .m1 { border-left: 5px solid var(--rosa); } .m2 { border-left: 5px solid var(--blaa); } .m3 { border-left: 5px solid var(--gronn); } .m4 { border-left: 5px solid var(--lilla); }
+  .faser { display:grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0; padding:0; list-style:none; }
+  .faser li { margin:0; padding: 12px; border-radius: 12px; color:#fff; font-size: .93rem; }
+  .faser li strong { display:block; font-size: 1.02rem; margin-bottom: 2px; }
+  .f1 { background: var(--blaa); } .f2 { background: var(--gronn); } .f3 { background: var(--lilla); }
+  table.sammen { width:100%; border-collapse: separate; border-spacing: 0 6px; font-size: .95rem; }
+  table.sammen td, table.sammen th { padding: 8px 12px; text-align:left; vertical-align: top; }
+  table.sammen td { background: var(--lys); }
+  table.sammen td:first-child { border-radius: 12px 0 0 12px; font-weight: 700; width: 32%; }
+  table.sammen td:last-child { border-radius: 0 12px 12px 0; }
+  .huske label { display:flex; gap: 8px; align-items:flex-start; margin: 6px 0; }
+  .huske input { margin-top: 5px; accent-color: var(--accent); }
+  footer { color: var(--muted); font-size: .88rem; padding-bottom: 40px; }
+  footer ul { padding-left: 1.2em; }
+  @media (max-width: 640px) { .tekstboks, .faser { grid-template-columns: 1fr; } .qrad { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="hode">
+    <a class="tilbakelenke" href="skrivetrening-index.html">← Tilbake til skrivetrening</a>
+    <h1>Leseverksted: Å lese eldre tekster 📜</h1>
+    <p class="byline">Norsk vg3 · Laget av Silja Nordvik</p>
+    <p class="velkommen">Eldre tekster kan være vanskelige å lese, og de kan oppleves tørre. Her øver du på å knekke vanskelige ord og tunge setninger, og på å forstå tekstene i lys av tida de ble skrevet i. Prøv så mange ganger du vil.</p>
+    <figure class="hero" aria-hidden="true">
+      <svg viewBox="0 0 880 260" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="himmel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdf1dc"/><stop offset="1" stop-color="#f3dcc0"/></linearGradient>
+          <linearGradient id="side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#f4e4c8"/></linearGradient>
+        </defs>
+        <rect width="880" height="260" fill="url(#himmel)"/>
+        <circle cx="770" cy="70" r="38" fill="#f6c46a" opacity=".7"/>
+        <path d="M0 210 L120 150 L210 195 L330 120 L460 200 L880 200 L880 260 L0 260Z" fill="#c9a27a" opacity=".45"/>
+        <path d="M240 70 Q340 40 440 70 L440 220 Q340 190 240 220 Z" fill="url(#side)" stroke="#a37444" stroke-width="3"/>
+        <path d="M440 70 Q540 40 640 70 L640 220 Q540 190 440 220 Z" fill="url(#side)" stroke="#a37444" stroke-width="3"/>
+        <g stroke="#b8946b" stroke-width="3" stroke-linecap="round">
+          <line x1="270" y1="95" x2="410" y2="82"/><line x1="270" y1="115" x2="400" y2="104"/><line x1="270" y1="135" x2="410" y2="124"/><line x1="270" y1="155" x2="380" y2="146"/><line x1="270" y1="175" x2="405" y2="166"/>
+          <line x1="470" y1="82" x2="610" y2="95"/><line x1="470" y1="104" x2="600" y2="115"/><line x1="470" y1="124" x2="610" y2="135"/><line x1="470" y1="146" x2="590" y2="155"/>
+        </g>
+        <circle cx="560" cy="180" r="26" fill="none" stroke="#8b5cf6" stroke-width="7"/>
+        <line x1="579" y1="199" x2="612" y2="232" stroke="#8b5cf6" stroke-width="9" stroke-linecap="round"/>
+        <text x="300" y="250" font-family="Georgia, serif" font-size="20" fill="#7a5530" font-style="italic">«Augo du bruke før inn du gjeng …»</text>
+      </svg>
+    </figure>
+    <div class="merker" aria-hidden="true"><span class="merke">Vanskelige ord</span><span class="merke">Tunge setninger</span><span class="merke">Kulturhistorisk sammenheng</span><span class="merke">Jeg-ser-modellen</span><span class="merke">Verdier</span></div>
+  </div>
+</header>
+
+<main>
+  <section class="card" aria-labelledby="hvorfor">
+    <h2 id="hvorfor">🤔 Hvorfor lese eldre tekster?</h2>
+    <ul>
+      <li>Du får kunnskap om fortiden: hvordan mennesker levde og tenkte før oss.</li>
+      <li>Du ser hvordan litteratur og kultur har utviklet seg: synet på dikteren, hva litteraturen skulle brukes til, og hvilke temaer og sjangere som var populære.</li>
+      <li>Du ser sammenhenger mellom fortid og nåtid. Du møter de eldre tekstene med kunnskapene og erfaringene fra din egen tid.</li>
+      <li>Du blir en bedre leser. Du må lese ekstra grundig, stoppe opp og tenke. Det kan du ta med deg når du leser nye tekster.</li>
+      <li>Du får trent forestillingsevnen og ser verden fra andres ståsted.</li>
+    </ul>
+    <p>Tekster blir ikke til i et nøytralt rom. De er en del av tida de ble skrevet i, og preget av ideene og kulturen den gangen. Derfor er det lurt å vite litt om samfunnsforhold (politikk, religion, medier), vanlige litterære temaer og virkemidler, og kunst fra perioden.</p>
+    <p class="personvern">🔒 Alt du skriver og svarer på denne siden blir i nettleseren din. Ingenting blir sendt eller lagret. Hvis du laster inn siden på nytt, forsvinner teksten, så kopier det du vil ta vare på.</p>
+  </section>
+
+  <section class="card c6" aria-labelledby="verktoy">
+    <h2 id="verktoy">🧰 Verktøykassa: 8 tips til å forstå eldre tekster</h2>
+    <p class="hint">Bruk tipsene i alle oppgavene under. Oppgavene viser hvilket tips du øver på.</p>
+    <ol class="tips">
+      <li><strong>Les sakte, og les flere ganger.</strong></li>
+      <li><strong>Skaff deg bakgrunnsinformasjon</strong> om teksten og perioden den ble skrevet i.</li>
+      <li><strong>Jobb med enkeltord du ikke forstår.</strong> Se om de minner om ord du kjenner fra før, og bruk oppslagsverk.</li>
+      <li><strong>Samarbeid med andre.</strong> Spør medelever og læreren din.</li>
+      <li><strong>Jobb med tunge setninger.</strong> Forenkle dem ved å stokke om på ordene, fjerne ord eller dele dem opp i flere setninger.</li>
+      <li><strong>Les en modernisert utgave</strong> av teksten hvis det finnes, eller skriv den om selv med egne ord.</li>
+      <li><strong>Tenk over formålet</strong> teksten sannsynligvis hadde i sin tid. Gjør det noe lettere å forstå?</li>
+      <li><strong>Vurder virkningen</strong> teksten hadde i sin tid, og virkningen den har i dag.</li>
+    </ol>
+  </section>
+
+  <!-- OPPGAVE 1 -->
+  <section class="card c1" aria-labelledby="o1">
+    <span class="oppgnr">Oppgave 1</span>
+    <h2 id="o1">👀 Hvordan leser du? Lesemåter og lesefaser</h2>
+    <p>Lesing er ikke bare én ting. Du kan lese <strong>målrettet</strong> (lete etter bestemt informasjon), <strong>skumlese</strong> (lese raskt for å få oversikt) eller <strong>nærlese</strong> (lese nøye og se på ordvalg og setningsbygning). Utforskende lesing har tre faser:</p>
+    <ul class="faser">
+      <li class="f1"><strong>1. Før du leser</strong>Lag deg et bilde av teksten ut fra det du vet fra før, tittelen og de første sidene. Still spørsmål og gjett hva du tror den handler om.</li>
+      <li class="f2"><strong>2. Mens du leser</strong>Les aktivt: stopp opp, still spørsmål og marker. Del tanker og spørsmål med klassen.</li>
+      <li class="f3"><strong>3. Stig ut av teksten</strong>Knytt handling og tema til ditt eget liv og til andre tekster. Hva betyr teksten for meg? Hvorfor skrev forfatteren den? Hvordan preger tida den ble til i, teksten?</li>
+    </ul>
+    <p class="hint">Velg riktig lesemåte eller lesefase for hver situasjon. Trykk «Sjekk svarene».</p>
+    <div class="quiz" data-quiz="lesing">
+      <div class="qrad" data-fasit="malrettet"><span>Du leter etter årstallet da teksten ble skrevet.</span>
+        <select><option value="">Velg …</option><option value="malrettet">Målrettet lesing</option><option value="skum">Skumlesing</option><option value="naer">Nærlesing</option></select><p class="tilbake"></p></div>
+      <div class="qrad" data-fasit="skum"><span>Du blar raskt gjennom et kapittel for å få oversikt over hva det handler om.</span>
+        <select><option value="">Velg …</option><option value="malrettet">Målrettet lesing</option><option value="skum">Skumlesing</option><option value="naer">Nærlesing</option></select><p class="tilbake"></p></div>
+      <div class="qrad" data-fasit="naer"><span>Du ser nøye på hvilke ord dikteren har valgt i én strofe, og hvordan setningene er bygd opp.</span>
+        <select><option value="">Velg …</option><option value="malrettet">Målrettet lesing</option><option value="skum">Skumlesing</option><option value="naer">Nærlesing</option></select><p class="tilbake"></p></div>
+      <div class="qrad" data-fasit="for"><span>Du ser på tittelen «Klage-Sang udi hans 6 Aars langvarige Sygdom» og gjetter hva teksten handler om.</span>
+        <select><option value="">Velg …</option><option value="for">Før du leser</option><option value="mens">Mens du leser</option><option value="ut">Stig ut av teksten</option></select><p class="tilbake"></p></div>
+      <div class="qrad" data-fasit="mens"><span>Du stopper etter hver strofe, markerer ord du ikke skjønner og skriver spørsmål i margen.</span>
+        <select><option value="">Velg …</option><option value="for">Før du leser</option><option value="mens">Mens du leser</option><option value="ut">Stig ut av teksten</option></select><p class="tilbake"></p></div>
+      <div class="qrad" data-fasit="ut"><span>Du tenker over om rådene i teksten fortsatt kan brukes i ditt eget liv i dag.</span>
+        <select><option value="">Velg …</option><option value="for">Før du leser</option><option value="mens">Mens du leser</option><option value="ut">Stig ut av teksten</option></select><p class="tilbake"></p></div>
+    </div>
+    <div class="knapper"><button type="button" data-sjekk="lesing">Sjekk svarene</button><button type="button" class="sek" data-nullstill="lesing">Prøv igjen</button></div>
+    <p class="resultat" data-resultat="lesing" aria-live="polite"></p>
+    <details>
+      <summary>Tips: Les sammen og les høyt</summary>
+      <p>Mange synes eldre tekster er vanskelige fordi ordene er ukjente, og fordi folk før hadde andre idealer for hva som var god litteratur. I dag leser vi ofte for underholdning, men i middelalderen kunne en tekst for eksempel skulle øke æren til en adelsmann.</p>
+      <p>Derfor er det lurt å lese eldre tekster sammen. Stopp etter noen kapitler (eller strofer) og snakk om det dere har lest. Høytlesing gjør at alle leser i samme tempo, og det gir ofte bedre forståelse. Dere kan bytte på å lese høyt, be læreren lese, eller lytte til en lydfil hvis det finnes.</p>
+    </details>
+  </section>
+
+  <!-- OPPGAVE 2 -->
+  <section class="card c2" aria-labelledby="o2">
+    <span class="oppgnr">Oppgave 2</span>
+    <h2 id="o2">🗝️ Knekk de gamle ordene: Håvamål</h2>
+    <p class="hint">Du øver på tips 1, 3 og 4: les sakte, jobb med enkeltord og samarbeid.</p>
+    <p>Håvamål tyder «talen til den høge». «Den høge» er Odin, og han gir her råd og regler for hvordan menneskene bør leve. Teksten er et læredikt. Her er to strofer i nynorsk oversettelse.</p>
+    <div class="tekstboks">
+      <div class="gammel"><span class="nr">Strofe 1</span>Augo du bruke
+før inn du gjeng,
+i kott og i kråom,
+i kott og i krokom.
+For d'er uvisst å vite
+kvar uvener sit
+føre din fot.</div>
+      <div class="gammel"><span class="nr">Strofe 3</span>Eld han tarv
+som inn er komen
+og om kne kulsar.
+Til mat og klede
+den mann har trong
+som har i fjell fare.</div>
+    </div>
+    <h3>Steg 1: Les sakte, gjerne høyt, og minst to ganger.</h3>
+    <h3>Steg 2: Hva betyr ordene?</h3>
+    <p class="hint">Se om ordene minner om ord du kjenner fra før. Velg den moderne betydningen.</p>
+    <div class="quiz" data-quiz="havamal">
+      <div class="qrad" data-fasit="oyne"><span class="gammelord">augo</span><select><option value="">Velg …</option><option value="ild">ild</option><option value="oyne">øyne</option><option value="fiender">fiender</option><option value="hjorne">hjørne</option><option value="fryser">fryser</option><option value="trenger">trenger</option><option value="klaer">klær</option></select><p class="tilbake"></p></div>
+      <div class="qrad" data-fasit="hjorne"><span class="gammelord">kråom</span><select><option value="">Velg …</option><option value="ild">ild</option><option value="oyne">øyne</option><option value="fiender">fiender</option><option value="hjorne">hjørne</option><option value="fryser">fryser</option><option value="trenger">trenger</option><option value="klaer">klær</option></select><p class="tilbake"></p></div>
+      <div class="qrad" data-fasit="fiender"><span class="gammelord">uvener</span><select><option value="">Velg …</option><option value="ild">ild</option><option value="oyne">øyne</option><option value="fiender">fiender</option><option value="hjorne">hjørne</option><option value="fryser">fryser</option><option value="trenger">trenger</option><option value="klaer">klær</option></select><p class="tilbake"></p></div>
+      <div class="qrad" data-fasit="ild"><span class="gammelord">eld</span><select><option value="">Velg …</option><option value="ild">ild</option><option value="oyne">øyne</option><option value="fiender">fiender</option><option value="hjorne">hjørne</option><option value="fryser">fryser</option><option value="trenger">trenger</option><option value="klaer">klær</option></select><p class="tilbake"></p></div>
+      <div class="qrad" data-fasit="trenger"><span class="gammelord">tarv</span><select><option value="">Velg …</option><option value="ild">ild</option><option value="oyne">øyne</option><option value="fiender">fiender</option><option value="hjorne">hjørne</option><option value="fryser">fryser</option><option value="trenger">trenger</option><option value="klaer">klær</option></select><p class="tilbake"></p></div>
+      <div class="qrad" data-fasit="fryser"><span class="gammelord">kulsar</span><select><option value="">Velg …</option><option value="ild">ild</option><option value="oyne">øyne</option><option value="fiender">fiender</option><option value="hjorne">hjørne</option><option value="fryser">fryser</option><option value="trenger">trenger</option><option value="klaer">klær</option></select><p class="tilbake"></p></div>
+      <div class="qrad" data-fasit="klaer"><span class="gammelord">klede</span><select><option value="">Velg …</option><option value="ild">ild</option><option value="oyne">øyne</option><option value="fiender">fiender</option><option value="hjorne">hjørne</option><option value="fryser">fryser</option><option value="trenger">trenger</option><option value="klaer">klær</option></select><p class="tilbake"></p></div>
+    </div>
+    <div class="knapper"><button type="button" data-sjekk="havamal">Sjekk svarene</button><button type="button" class="sek" data-nullstill="havamal">Prøv igjen</button></div>
+    <p class="resultat" data-resultat="havamal" aria-live="polite"></p>
+
+    <h3>Steg 3: Skriv strofene om til moderne norsk</h3>
+    <ul>
+      <li>Skriv på bokmål eller nynorsk, med god setningsoppbygging og så enkelt språk som mulig.</li>
+      <li>Ord du er usikker på, erstatter du med <strong>XXX</strong>.</li>
+    </ul>
+    <label class="felt" for="hav1">Strofe 1 med mine egne ord</label>
+    <textarea id="hav1" spellcheck="true" placeholder="Bruk øynene dine før du …"></textarea>
+    <label class="felt" for="hav3">Strofe 3 med mine egne ord</label>
+    <textarea id="hav3" spellcheck="true"></textarea>
+    <div class="knapper"><button type="button" id="havSammenlign">Sammenlign med en moderne versjon</button></div>
+    <div class="melding" id="havMelding" aria-live="polite"></div>
+
+    <h3>Steg 4: Samarbeid</h3>
+    <ul>
+      <li>Sammenlign oversettelsen din med en medelev, og bli enige om én endelig versjon.</li>
+      <li>Hvilke ord var vanskeligst? Klarer dere sammen å finne ut hva de betyr?</li>
+      <li>Hvilke råd gir Odin i de to strofene? Er rådene fortsatt nyttige i dag?</li>
+    </ul>
+    <p class="hint">Fortsatt usikker? Spør læreren om hjelp!</p>
+  </section>
+
+  <!-- OPPGAVE 3 -->
+  <section class="card c3" aria-labelledby="o3">
+    <span class="oppgnr">Oppgave 3</span>
+    <h2 id="o3">🪨 Gammel skrivemåte og tunge setninger: Petter Dass</h2>
+    <p class="hint">Du øver på tips 1, 2, 3, 5 og 6.</p>
+    <p>Her er de tre første strofene av «Peder Dasses Klage-Sang udi hans 6 Aars langvarige Sygdom». Les dem sakte, gjerne et par ganger.</p>
+    <div class="tekstboks">
+      <div class="gammel"><span class="nr">1</span>En Krop, opfylt med gruus og steen,
+Har tusind gange breck og meen;
+Jeg troer den ey med Pen og Fier
+Ud skrives kand saa som den er.
+<span class="nr">2</span>Jeg har hos mig befundet det,
+Jeg er af piine trætt og mætt.
+Jeg ønsker tit all verdens vey:
+Jeg ønsker døden, døer dog ey.
+<span class="nr">3</span>Hvad Byrde, som mig er omspendt,
+Er Gud alvidende bekjændt,
+En anden til og fra kan gaa:
+Men jeg er den, der piines maa.</div>
+      <dl class="ordliste">
+        <dt>breck</dt><dd>brudd, brist (jf. tysk «Bruch»)</dd>
+        <dt>meen</dt><dd>skade (jf. «å få varig mén»)</dd>
+        <dt>befinde</dt><dd>erfare, konstatere, fastslå</dd>
+        <dt>tit</dt><dd>ofte</dd>
+      </dl>
+    </div>
+
+    <h3>Del A: Tittelen som bakgrunnsinformasjon</h3>
+    <p>Hva forteller tittelen deg før du har lest diktet? Hva slags sjanger sier tittelen at dette er, og hva er det Petter Dass klager over?</p>
+    <textarea id="dassTittel" spellcheck="true" aria-label="Svar om tittelen"></textarea>
+
+    <h3>Del B: Kjenner du igjen ordene?</h3>
+    <p class="hint">Mange gamle ord er lette når du ser bort fra skrivemåten. Skriv ordet slik vi staver det i dag.</p>
+    <div class="quiz" data-quiz="dass">
+      <div class="qrad" data-svar="kropp"><span class="gammelord">Krop</span><input type="text" aria-label="Krop i dag"><p class="tilbake"></p></div>
+      <div class="qrad" data-svar="stein|sten|stei"><span class="gammelord">steen</span><input type="text" aria-label="steen i dag"><p class="tilbake"></p></div>
+      <div class="qrad" data-svar="tusen|tusind|tusenvis"><span class="gammelord">tusind</span><input type="text" aria-label="tusind i dag"><p class="tilbake"></p></div>
+      <div class="qrad" data-svar="penn"><span class="gammelord">Pen</span><input type="text" aria-label="Pen i dag"><p class="tilbake"></p></div>
+      <div class="qrad" data-svar="pine|pina"><span class="gammelord">piine</span><input type="text" aria-label="piine i dag"><p class="tilbake"></p></div>
+      <div class="qrad" data-svar="vei|veg"><span class="gammelord">vey</span><input type="text" aria-label="vey i dag"><p class="tilbake"></p></div>
+      <div class="qrad" data-svar="hva|kva"><span class="gammelord">Hvad</span><input type="text" aria-label="Hvad i dag"><p class="tilbake"></p></div>
+      <div class="qrad" data-svar="byrde|bør"><span class="gammelord">Byrde</span><input type="text" aria-label="Byrde i dag"><p class="tilbake"></p></div>
+    </div>
+    <div class="knapper"><button type="button" data-sjekk="dass">Sjekk ordene</button><button type="button" class="sek" data-nullstill="dass">Prøv igjen</button></div>
+    <p class="resultat" data-resultat="dass" aria-live="polite"></p>
+
+    <h3>Del C: Forenkle en tung setning</h3>
+    <p>Se på disse linjene fra strofe 1:</p>
+    <p class="gammel">Jeg troer den ey med Pen og Fier
+Ud skrives kand saa som den er.</p>
+    <p>Prøv de tre teknikkene fra tips 5:</p>
+    <ol>
+      <li><strong>Stokk om</strong> på rekkefølgen av ordene, så setningen blir lik slik vi snakker i dag.</li>
+      <li><strong>Fjern ord</strong> som ikke er nødvendige for å forstå meningen.</li>
+      <li><strong>Del opp</strong> i flere korte setninger hvis det hjelper.</li>
+    </ol>
+    <textarea id="dassSetning" spellcheck="true" aria-label="Den forenklede setningen" placeholder="Jeg tror ikke at …"></textarea>
+    <details>
+      <summary>Hint</summary>
+      <p>«Den» viser tilbake til kroppen i linje 1. «Fier» minner om et ord for noe man skrev med før i tiden, sammen med pennen. Hva er det Petter Dass mener at det er umulig å beskrive?</p>
+    </details>
+
+    <h3>Del D: Skriv alle tre strofene om med egne ord</h3>
+    <p class="hint">Samarbeid gjerne med en medelev. Bruk ordforklaringene og svarene dine fra del B og C. Skriv XXX der dere står fast.</p>
+    <textarea id="dassHele" class="stor" spellcheck="true" aria-label="De tre strofene med egne ord"></textarea>
+
+    <h3>Del E: Finn ut og reflekter</h3>
+    <p class="hint">Tips 2: skaff deg bakgrunnsinformasjon. Bruk læreboka eller spør læreren.</p>
+    <ul>
+      <li>Hvem var Petter Dass? Når levde han, og hvordan døde han?</li>
+      <li>Hva er de viktigste kjennetegnene på tekstene fra perioden vi kaller barokken?</li>
+      <li>Hva er det Petter Dass prøver å formidle i denne teksten?</li>
+      <li>Tips 7 og 8: Hvilket formål kan teksten ha hatt i sin tid? Hvilken virkning har den på deg i dag?</li>
+    </ul>
+    <textarea id="dassRefleksjon" class="stor" spellcheck="true" aria-label="Svarene dine"></textarea>
+  </section>
+
+  <!-- OPPGAVE 4 -->
+  <section class="card c4" aria-labelledby="o4">
+    <span class="oppgnr">Oppgave 4</span>
+    <h2 id="o4">🗺️ Utforsk teksten med Jeg-ser-modellen</h2>
+    <p>Jeg-ser-modellen kan være et kart når du skal utforske skjønnlitterære tekster. Du retter blikket mot fire områder, og stiller spørsmål til teksten. Områdene henger tett sammen. En sterk kristen gudstro fikk for eksempel store konsekvenser for hvordan samfunnet ble organisert, og kirken fikk stor innvirkning på livene til enkeltmenneskene.</p>
+    <div class="modell">
+      <div class="m1"><strong>🧍 Menneske</strong><ul>
+        <li>Kunne folk gjøre som de selv ville? (frihet, handlingsrom)</li>
+        <li>Kunne kvinner gjøre det samme som menn?</li>
+        <li>Var menneskene knyttet til en bestemt sosial klasse?</li>
+        <li>Hvor lenge kunne de forvente å leve?</li>
+        <li>Hvilke muligheter hadde jenter og gutter til utdanning?</li>
+        <li>Hvilke rettigheter og plikter hadde de?</li></ul></div>
+      <div class="m2"><strong>🏘️ Samfunn</strong><ul>
+        <li>Bygdesamfunn eller bysamfunn?</li>
+        <li>Demokratisk samfunn, føydalsamfunn eller ættesamfunn?</li>
+        <li>Rikt eller fattig? Fredelig eller krigsherjet?</li>
+        <li>Individorientert eller kollektivistisk samfunn?</li>
+        <li>Står samfunnet overfor store endringer?</li></ul></div>
+      <div class="m3"><strong>🌲 Natur</strong><ul>
+        <li>Blir naturen brukt som motiv?</li>
+        <li>Er naturen et sted der jeg-et finner ro og tilhørighet?</li>
+        <li>Er naturen skremmende og fjern, eller en viktig kraft?</li>
+        <li>Er språket preget av symboler fra naturen, eller rytmer som minner om lyder fra naturen?</li></ul></div>
+      <div class="m4"><strong>👁️ Verdenssyn</strong><ul>
+        <li>Finnes det en gudstro? Én gud eller flere?</li>
+        <li>Hvordan forklares det at verden og menneskene ble skapt?</li>
+        <li>Hvilke løfter gis om livet etter døden?</li>
+        <li>Hvilke leveregler eller plikter skal følges?</li></ul></div>
+    </div>
+    <details>
+      <summary>Ordforklaringer</summary>
+      <dl class="ordliste">
+        <dt>Føydalsamfunn</dt><dd>samfunnsordning med en fyrste på toppen og ufrie bønder nederst. Mellom dem riddere som sverget troskap og lojalitet til fyrsten.</dd>
+        <dt>Ættesamfunn</dt><dd>samfunnsordning der slekta er den viktigste enheten.</dd>
+        <dt>Demokratisk samfunn</dt><dd>samfunnsordning der innbyggerne velger ledere gjennom valg.</dd>
+        <dt>Individorientert samfunn</dt><dd>samfunn der enkeltmenneskets frihet er viktigere enn familiens ønsker.</dd>
+        <dt>Kollektivistisk samfunn</dt><dd>samfunn der det som er best for familien, er viktigere enn hva enkeltmennesket måtte ønske.</dd>
+      </dl>
+    </details>
+
+    <h3>Del A: Hvor er blikket festet?</h3>
+    <p class="hint">Når du utforsker en tekst, kan du lete etter hvor jeg-et ser etter hjelp. Velg riktig område for hvert eksempel.</p>
+    <div class="quiz" data-quiz="blikk">
+      <div class="qrad" data-fasit="verdenssyn"><span>Barokkdikteren Dorothe Engelbretsdatter ser oppover mot Gud for trøst og løfte om et bedre liv etter døden.</span>
+        <select><option value="">Velg …</option><option value="menneske">Mennesket</option><option value="samfunn">Samfunnet</option><option value="natur">Naturen</option><option value="verdenssyn">Verdenssynet</option></select><p class="tilbake"></p></div>
+      <div class="qrad" data-fasit="samfunn"><span>Ludvig Holberg retter et kritisk blikk mot samfunnet i romanen «Niels Klims underjordiske reise» (1741).</span>
+        <select><option value="">Velg …</option><option value="menneske">Mennesket</option><option value="samfunn">Samfunnet</option><option value="natur">Naturen</option><option value="verdenssyn">Verdenssynet</option></select><p class="tilbake"></p></div>
+      <div class="qrad" data-fasit="menneske"><span>I komedien «Jeppe på Bjerget» gir Holberg et humoristisk blikk på menneskelige feil: Jeppe blir lurt til å tro at han er rik og mektig, og det går til hodet på ham.</span>
+        <select><option value="">Velg …</option><option value="menneske">Mennesket</option><option value="samfunn">Samfunnet</option><option value="natur">Naturen</option><option value="verdenssyn">Verdenssynet</option></select><p class="tilbake"></p></div>
+      <div class="qrad" data-fasit="natur"><span>På begynnelsen av 1800-tallet søkte diktere kontakt med seg selv og det guddommelige her, mens samfunnet ble sett på som et hinder.</span>
+        <select><option value="">Velg …</option><option value="menneske">Mennesket</option><option value="samfunn">Samfunnet</option><option value="natur">Naturen</option><option value="verdenssyn">Verdenssynet</option></select><p class="tilbake"></p></div>
+    </div>
+    <div class="knapper"><button type="button" data-sjekk="blikk">Sjekk svarene</button><button type="button" class="sek" data-nullstill="blikk">Prøv igjen</button></div>
+    <p class="resultat" data-resultat="blikk" aria-live="polite"></p>
+
+    <h3>Del B: Bruk modellen på en tekst</h3>
+    <p>Velg Håvamål (oppgave 2) eller klagesangen til Petter Dass (oppgave 3). Svar på minst to spørsmål fra hvert område. Skriv «vet ikke» der teksten ikke sier noe, og tenk over hvorfor.</p>
+    <label class="felt" for="jsTekst">Teksten jeg utforsker</label>
+    <select id="jsTekst"><option>Håvamål</option><option>Petter Dass: Klage-Sang</option></select>
+    <label class="felt" for="jsMenneske">🧍 Menneske</label><textarea id="jsMenneske" spellcheck="true"></textarea>
+    <label class="felt" for="jsSamfunn">🏘️ Samfunn</label><textarea id="jsSamfunn" spellcheck="true"></textarea>
+    <label class="felt" for="jsNatur">🌲 Natur</label><textarea id="jsNatur" spellcheck="true"></textarea>
+    <label class="felt" for="jsVerden">👁️ Verdenssyn</label><textarea id="jsVerden" spellcheck="true"></textarea>
+    <details>
+      <summary>Flere spørsmål du kan stille til eldre tekster</summary>
+      <ul>
+        <li>Hva slags samfunn blir skildret?</li>
+        <li>Hvilken mulighet har menneskene til å påvirke samfunnet de er en del av?</li>
+        <li>Hva drømmer jeg-et i teksten om? Hvilke følelser dominerer?</li>
+        <li>Skaper kjønn, klasse eller alder begrensninger for enkeltmenneskene?</li>
+        <li>Hvilke verdier eller leveregler gir teksten uttrykk for?</li>
+        <li>Hva er allmennmenneskelig (tanker og følelser vi har til alle tider), og hva er tidstypisk?</li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- OPPGAVE 5 -->
+  <section class="card c5" aria-labelledby="o5">
+    <span class="oppgnr">Oppgave 5</span>
+    <h2 id="o5">⛰️ Verdier i folkediktningen: Sagnet om Torghatten</h2>
+    <p>Tekster formidler verdier. Verdier er menneskesyn, samfunnssyn og moral som kommer til uttrykk i tekstene: hva som framstilles som godt og dårlig, hva menneskene har behov for, og hva de tror på.</p>
+    <div class="gammel" style="white-space:normal">I Nord-Norge bodde det for lenge siden et troll som het Hestmannen. Han var forelsket i den vakre trollkvinna Lekamøya. Hun bodde på Landego. En kveld så Hestmannen at Lekamøya badet i sjøen ved Landego. Han måtte ha henne! Han satte seg på hesten sin og red sørover for å fange henne. Det var midt på natta, for trollene blir til stein når sola skinner på dem.<br><br>Lekamøya prøvde å flykte fra Hestmannen. Hun løp lenger og lenger mot sør. Da dagen nærmet seg, var hun i nærheten av Brønnøysund. Hestmannen forsto at han ikke kunne fange Lekamøya før sola sto opp. Han la en pil på buen og ville skyte henne. Trollet i Brønnøysund så at Hestmannen prøvde å skyte Lekamøya. Han slengte hatten sin etter henne for å redde henne fra Hestmannens pil. Pilen gikk tvers gjennom hatten. Hatten falt ned ved Torgar. Akkurat da kom sola opp, og alle ble til stein, hatten også, med et hull tvers igjennom. Det er Torghatten.</div>
+
+    <h3>Del A: Sagn eller eventyr?</h3>
+    <p class="hint">Sorter kjennetegnene. Gjelder de sagn, eventyr eller begge?</p>
+    <div class="quiz" data-quiz="sagn">
+      <div class="qrad" data-fasit="begge"><span>Kort, fortellende tekst som er muntlig overlevert</span><select><option value="">Velg …</option><option value="sagn">Sagn</option><option value="eventyr">Eventyr</option><option value="begge">Begge</option></select><p class="tilbake"></p></div>
+      <div class="qrad" data-fasit="sagn"><span>Knyttet til tid og sted</span><select><option value="">Velg …</option><option value="sagn">Sagn</option><option value="eventyr">Eventyr</option><option value="begge">Begge</option></select><p class="tilbake"></p></div>
+      <div class="qrad" data-fasit="sagn"><span>Gir seg ut for å være sanne</span><select><option value="">Velg …</option><option value="sagn">Sagn</option><option value="eventyr">Eventyr</option><option value="begge">Begge</option></select><p class="tilbake"></p></div>
+      <div class="qrad" data-fasit="eventyr"><span>Urealistisk univers, fullt av troll, hekser og dyr som kan snakke</span><select><option value="">Velg …</option><option value="sagn">Sagn</option><option value="eventyr">Eventyr</option><option value="begge">Begge</option></select><p class="tilbake"></p></div>
+      <div class="qrad" data-fasit="eventyr"><span>Helten seirer alltid</span><select><option value="">Velg …</option><option value="sagn">Sagn</option><option value="eventyr">Eventyr</option><option value="begge">Begge</option></select><p class="tilbake"></p></div>
+      <div class="qrad" data-fasit="sagn"><span>Møtet med overnaturlige vesener ender sjelden godt for menneskene</span><select><option value="">Velg …</option><option value="sagn">Sagn</option><option value="eventyr">Eventyr</option><option value="begge">Begge</option></select><p class="tilbake"></p></div>
+    </div>
+    <div class="knapper"><button type="button" data-sjekk="sagn">Sjekk svarene</button><button type="button" class="sek" data-nullstill="sagn">Prøv igjen</button></div>
+    <p class="resultat" data-resultat="sagn" aria-live="polite"></p>
+
+    <h3>Del B: Hvilke verdier finner du?</h3>
+    <ul>
+      <li>Hvilke kjennetegn på sagn finner du i «Sagnet om Torghatten»? Vis til konkrete steder i teksten.</li>
+      <li>Hva motiverer Hestmannen, Lekamøya og trollet i Brønnøysund?</li>
+      <li>Hvilke handlinger framstilles som gode, og hvilke som dårlige? Hva sier det om synet på rett og galt?</li>
+      <li>Hvordan blir Lekamøya framstilt? Er hun et aktivt subjekt eller et passivt objekt?</li>
+      <li>Hva er moralen i teksten? Kjenner du igjen den samme verdien i tekster eller filmer fra i dag?</li>
+    </ul>
+    <textarea class="stor" id="sagnSvar" spellcheck="true" aria-label="Svarene dine om verdier i sagnet"></textarea>
+  </section>
+
+  <!-- OPPGAVE 6 -->
+  <section class="card" aria-labelledby="o6">
+    <span class="oppgnr">Oppgave 6</span>
+    <h2 id="o6">🏛️ Skriv: Plasser teksten i en kulturhistorisk sammenheng</h2>
+    <p>«Plasser teksten i en kulturhistorisk sammenheng» er en typisk formulering i eksamensoppgaver. Da skal du vise kunnskap om tekstens kontekst, og hovedfokuset er: <strong>Hvordan passer teksten inn i denne sammenhengen? Er det en typisk tekst for perioden? Hvorfor, eller hvorfor ikke?</strong></p>
+    <p>Velg en av tekstene du har jobbet med på denne siden, og skriv en kort tekst (cirka 200–300 ord). Bruk det du fant ut i oppgave 3 og 4, og skaff deg bakgrunnsinformasjon i læreboka.</p>
+    <table class="sammen">
+      <tr><td>Forfatter</td><td>Hvem skrev teksten? Eller er den muntlig overlevert?</td></tr>
+      <tr><td>Litterær periode</td><td>Når ble teksten til, og hva kaller vi perioden?</td></tr>
+      <tr><td>Samfunn og kultur</td><td>Politikk, religion, medier og kunst i perioden.</td></tr>
+      <tr><td>Sjangere og virkemidler</td><td>Hvilke sjangere, teksttyper og virkemidler var vanlige?</td></tr>
+      <tr><td>Tema og verdier</td><td>Vanlige temaer og sentrale verdier i perioden.</td></tr>
+      <tr><td>Synet på dikteren</td><td>Hvordan så folk på forfattere og diktere den gangen?</td></tr>
+    </table>
+    <details>
+      <summary>Sentrale spørsmål i all lesing</summary>
+      <ul>
+        <li>Hvem har skrevet dette? Hvorfor er det skrevet? Hvem er det skrevet til?</li>
+        <li>Hvorfor er det skrevet i denne sjangeren og trykt i dette mediet?</li>
+        <li>Hvilke historiske hendelser kan teksten forstås i lys av?</li>
+        <li>Hvordan ble teksten forstått i sin samtid? Hvordan blir den forstått i dag?</li>
+        <li>Hva sier teksten oss om tida den ble til i, og hva sier den ikke noe om?</li>
+      </ul>
+    </details>
+    <label class="felt" for="khTekst">Min tekst</label>
+    <textarea id="khTekst" class="stor" spellcheck="true" placeholder="Teksten «…» ble skrevet i …"></textarea>
+    <p class="hint" id="khTeller" aria-live="polite">0 ord</p>
+  </section>
+
+  <!-- OPPGAVE 7 -->
+  <section class="card c2" aria-labelledby="o7">
+    <span class="oppgnr">Oppgave 7</span>
+    <h2 id="o7">📺 Snu på det: Vår egen tid som «eldre tekst»</h2>
+    <p>Forestill deg at noen vg2-elever om 100 år ser en episode av serien «Side om side» i en norsktime om den kulturhistoriske epoken 2000–2050.</p>
+    <ol>
+      <li>Hva kan episoden lære dem om tida vi lever i? Tenk på menneskesyn, hvordan samfunnet er organisert, kultur, forskjellen mellom menn og kvinner, og verdier (hva personene ser på som godt og dårlig).</li>
+      <li>Hva er fordeler og ulemper med å bruke en oppdiktet serie som historisk kilde?</li>
+      <li>Hvilke skriftlige og muntlige kilder kan være gode for framtidens mennesker hvis de vil forstå Norge i dag?</li>
+      <li>Hva lærer denne oppgaven deg om hvordan du bør lese tekster fra 1500–1850?</li>
+    </ol>
+    <textarea class="stor" id="sideSvar" spellcheck="true" aria-label="Svarene dine om Side om side"></textarea>
+  </section>
+
+  <section class="card c6 huske" aria-labelledby="logg">
+    <h2 id="logg">📓 Inntrykkslogg og huskeliste</h2>
+    <p>Skriv ned tanker og følelser mens du leser. Du kan bruke tegninger, lage en lese-chat med en læringspartner eller lage en spilleliste som kommenterer lesingen. Har du et annet morsmål enn norsk, kan du gjerne skrive inntrykkslogg på det språket du best får uttrykt deg på.</p>
+    <label class="felt" for="inntrykk">Min inntrykkslogg</label>
+    <textarea id="inntrykk" spellcheck="true" placeholder="Da jeg leste … tenkte jeg …"></textarea>
+    <h3>Har du husket dette?</h3>
+    <p class="hint">Kryss av for deg selv. Ingenting blir lagret.</p>
+    <label><input type="checkbox"> Jeg leste teksten sakte og flere ganger.</label>
+    <label><input type="checkbox"> Jeg skaffet meg bakgrunnsinformasjon om teksten og perioden.</label>
+    <label><input type="checkbox"> Jeg jobbet med vanskelige ord og prøvde å se om de lignet ord jeg kjenner.</label>
+    <label><input type="checkbox"> Jeg forenklet tunge setninger eller skrev teksten om med egne ord.</label>
+    <label><input type="checkbox"> Jeg samarbeidet med en medelev eller spurte læreren.</label>
+    <label><input type="checkbox"> Jeg tenkte over formålet teksten hadde i sin tid, og virkningen den har i dag.</label>
+    <label><input type="checkbox"> Jeg skilte mellom det som er allmennmenneskelig og det som er tidstypisk.</label>
+  </section>
+
+  <section class="card c5" aria-labelledby="maal">
+    <h2 id="maal">🧭 Dette øver du på (kompetansemål etter vg2)</h2>
+    <ul>
+      <li>lese norrøne tekster i oversettelse og sammenligne dem med tekster fra nyere tid</li>
+      <li>lese og tolke tekster fra 1500 til 1850 i kulturhistorisk kontekst og drøfte hvordan de er relevante i dag</li>
+      <li>bruke tilbakemeldinger og kunnskap om språk, tekst og sjanger til å utvikle egne tekster</li>
+    </ul>
+    <p>Oppgavene bygger også videre mot vg3-målet om å <em>analysere og tolke tekster og reflektere over dem i lys av den kulturhistoriske konteksten og egen samtid</em>.</p>
+    <p class="hint">Kjerneelementer: Tekst i kontekst, Kritisk tilnærming til tekst og Språket som system og mulighet.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Leseverksted laget av Silja Nordvik. Innholdet bygger på:</p>
+  <ul>
+    <li>Presentasjonene «Å lese eldre tekster», «Kulturhistorisk sammenheng», «Verdier i litteraturen» og «Å utforske litteratur» (Silja Nordvik, undervisningsmateriell).</li>
+    <li>Abusland, Å. (2026). <em>Utforskende lesing av eldre litteratur</em>. NDLA. https://ndla.no/r/norsk-sf-vg2/utforskende-lesing-av-eldre-litteratur/309c169c3f</li>
+  </ul>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  function norm(s) { return (s || "").trim().toLowerCase().replace(/\s+/g, " "); }
+
+  function sjekk(navn) {
+    var quiz = document.querySelector('[data-quiz="' + navn + '"]');
+    var rader = quiz.querySelectorAll(".qrad");
+    var riktige = 0, besvart = 0;
+    rader.forEach(function (rad) {
+      var felt = rad.querySelector("select, input");
+      var tilbake = rad.querySelector(".tilbake");
+      var verdi = norm(felt.value);
+      rad.classList.remove("ok", "nei");
+      tilbake.textContent = "";
+      if (!verdi) { tilbake.textContent = "Du har ikke svart her ennå."; return; }
+      besvart++;
+      var ok;
+      if (rad.dataset.fasit) { ok = verdi === rad.dataset.fasit; }
+      else { ok = rad.dataset.svar.split("|").indexOf(verdi) !== -1; }
+      if (ok) { riktige++; rad.classList.add("ok"); tilbake.textContent = "✓ Riktig!"; }
+      else { rad.classList.add("nei"); tilbake.textContent = "Ikke helt. Les en gang til, og se om ordet ligner noe du kjenner."; }
+    });
+    var res = document.querySelector('[data-resultat="' + navn + '"]');
+    res.textContent = riktige + " av " + rader.length + " riktige." + (riktige === rader.length ? " Kjempebra! 🎉" : " Rett opp de røde og sjekk igjen.");
+    res.classList.toggle("ok", riktige === rader.length);
+  }
+
+  function nullstill(navn) {
+    var quiz = document.querySelector('[data-quiz="' + navn + '"]');
+    quiz.querySelectorAll(".qrad").forEach(function (rad) {
+      rad.classList.remove("ok", "nei");
+      rad.querySelector(".tilbake").textContent = "";
+      rad.querySelector("select, input").value = "";
+    });
+    var res = document.querySelector('[data-resultat="' + navn + '"]');
+    res.textContent = ""; res.classList.remove("ok");
+  }
+
+  document.querySelectorAll("[data-sjekk]").forEach(function (k) { k.addEventListener("click", function () { sjekk(k.dataset.sjekk); }); });
+  document.querySelectorAll("[data-nullstill]").forEach(function (k) { k.addEventListener("click", function () { nullstill(k.dataset.nullstill); }); });
+
+  function antallOrd(t) { var m = (t || "").trim().match(/\S+/g); return m ? m.length : 0; }
+
+  // Håvamål: vis moderne versjon først når eleven har prøvd selv
+  document.getElementById("havSammenlign").addEventListener("click", function () {
+    var a = document.getElementById("hav1").value, b = document.getElementById("hav3").value;
+    var boks = document.getElementById("havMelding");
+    boks.classList.add("vis");
+    if (antallOrd(a) < 8 || antallOrd(b) < 8) {
+      boks.classList.remove("ok");
+      boks.textContent = "Prøv selv først! Skriv minst en setning for hver strofe (bruk XXX der du står fast). Da lærer du mest av å sammenligne.";
+      return;
+    }
+    var xxx = ((a + " " + b).match(/XXX/g) || []).length;
+    boks.classList.add("ok");
+    boks.innerHTML = "<strong>Slik kan strofene skrives på moderne norsk:</strong>" +
+      "<p><em>Strofe 1:</em> Bruk øynene før du går inn i kott og hjørner eller kroker, for du kan aldri vite hvor nært fiendene dine gjemmer seg.</p>" +
+      "<p><em>Strofe 3:</em> Den som kommer innendørs og fryser til knærne, trenger ild. Mannen som har reist i fjellet, trenger mat og klær.</p>" +
+      "<p>Sammenlign: Hva fikk du til? Hvor skiller versjonene seg fra hverandre?" +
+      (xxx ? " Du markerte " + xxx + " ord med XXX. Hva betyr de, ut fra versjonen over?" : "") + "</p>";
+  });
+
+  var kh = document.getElementById("khTekst"), khT = document.getElementById("khTeller");
+  kh.addEventListener("input", function () {
+    var n = antallOrd(kh.value);
+    khT.textContent = n + " ord" + (n >= 200 && n <= 300 ? " ✓ passe lengde" : n > 300 ? " (litt langt, kan du stramme inn?)" : "");
+  });
+})();
+</script>
+</body>
+</html>
