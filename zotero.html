@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kilder med Zotero</title>
+<meta name="author" content="Silja Nordvik">
+<!-- Laget av Silja Nordvik ved Sauda vgs. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Carlito:wght@400;700&display=swap">
+<style>
+/* Layout: workbook header, then the practice screen beside a mission panel, then reference cards */
+:root{
+  --bg:#eef1ed; --surface:#ffffff; --ink:#17212a; --muted:#55626c; --line:#d3dbd4;
+  --accent:#0e6b62; --accent-ink:#ffffff; --accent-soft:#d8ece8; --mark:#f6d455; --done:#2c8548;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  /* practice screen keeps a fixed light look, like a real monitor */
+  --t-p:#5b5fc7; --t-p2:#4f52b2; --t-pl:#e8ebfa; --t-bg:#f5f5f5; --t-rail:#ebebeb; --t-line:#e0e0e0; --t-text:#242424; --t-sub:#616161;
+  color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11171b; --surface:#1a2228; --ink:#e7edf0; --muted:#9aa8b1; --line:#2b363d;
+  --accent:#4fbfb2; --accent-ink:#0b1a18; --accent-soft:#183a36; --mark:#e3bd38; --done:#5cc27c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11171b; --surface:#1a2228; --ink:#e7edf0; --muted:#9aa8b1; --line:#2b363d;
+  --accent:#4fbfb2; --accent-ink:#0b1a18; --accent-soft:#183a36; --mark:#e3bd38; --done:#5cc27c; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+.wrap{max-width:1480px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px}
+header.top{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.eyebrow{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+h1.pt{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4.2vw,3.1rem);line-height:1.05;margin:.2em 0 .25em;text-wrap:balance}
+h1.pt .hl{background:linear-gradient(transparent 58%,var(--mark) 58%,var(--mark) 92%,transparent 92%);padding:0 .08em}
+.lead{max-width:64ch;margin:0;color:var(--muted)}
+.osbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;font-size:.92rem}
+.seg{display:inline-flex;background:var(--surface);border:1.5px solid var(--line);border-radius:11px;padding:3px;gap:3px}
+.seg button{font:inherit;border:0;background:none;color:var(--ink);padding:7px 14px;border-radius:8px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.narrow-note{display:none;font-size:.88rem;color:var(--muted);margin:0 0 12px}
+@media (max-width:900px){.narrow-note{display:block}}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+@media (max-width:1180px){.work{grid-template-columns:minmax(0,1fr)}.panel{order:-1;position:static!important}}
+.stage{overflow-x:auto;border-radius:14px;min-width:0}
+.bezel{min-width:900px;background:#1d2329;padding:12px 12px 26px;border-radius:14px;position:relative}
+.bezel::after{content:"";position:absolute;left:50%;bottom:9px;width:44px;height:6px;margin-left:-22px;border-radius:3px;background:#3a434b}
+.panel{position:sticky;top:max(16px,env(safe-area-inset-top,0px));background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.prog{display:flex;flex-direction:column;gap:6px;font-size:.85rem;color:var(--muted)}
+.prog b{color:var(--ink)}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .4s}
+.now{background:var(--accent-soft);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.now h2{font-family:var(--display);font-weight:800;font-size:1.3rem;line-height:1.15;margin:0;text-wrap:balance}
+.now p{margin:0;font-size:.95rem}
+.now.pop{animation:pop .6s ease}
+@keyframes pop{0%{transform:scale(.96);background:var(--mark)}100%{transform:none}}
+.hintbtn{align-self:start;font:inherit;font-size:.88rem;font-weight:700;background:var(--surface);color:var(--accent);border:1.5px solid var(--accent);border-radius:8px;padding:6px 12px;cursor:pointer}
+.hint{font-size:.92rem;background:var(--surface);border-radius:8px;padding:10px 12px;border-left:4px solid var(--mark)}
+kbd{font-family:var(--body);font-size:.82em;font-weight:700;border:1px solid var(--line);border-bottom-width:2.5px;border-radius:5px;padding:1px 6px;background:var(--bg);color:var(--ink);white-space:nowrap}
+.mlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;font-size:.86rem}
+.mlist li{display:grid;grid-template-columns:24px 1fr;gap:8px;align-items:start;padding:4px 6px;border-radius:7px;color:var(--muted)}
+.mlist li .n{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:.72rem;font-weight:700}
+.mlist li.done{color:var(--ink)}
+.mlist li.done .n{background:var(--done);border-color:var(--done);color:#fff}
+.mlist li.cur{background:var(--accent-soft);color:var(--ink);font-weight:700}
+.mlist li.cur .n{border-color:var(--accent);color:var(--accent)}
+.reset{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.85rem;color:var(--muted)}
+.reset button{font:inherit;font-size:.85rem;background:none;border:1px solid var(--line);color:var(--ink);border-radius:7px;padding:5px 10px;cursor:pointer}
+.reset button.warn{border-color:#c0392b;color:#c0392b}
+.fin{display:flex;flex-direction:column;gap:8px;background:var(--mark);color:#1f1a05;border-radius:12px;padding:18px}
+.fin h2{font-family:var(--display);font-weight:800;font-size:1.5rem;margin:0}
+.fin p{margin:0}
+.ref{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;margin-top:28px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;min-width:0}
+.card h3{font-family:var(--display);font-weight:800;font-size:1.25rem;margin:0 0 12px}
+.card ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:7px;font-size:.93rem}
+.card table{width:100%;border-collapse:collapse;font-size:.93rem}
+.card td{padding:6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.card td:last-child{text-align:right;padding-left:12px}
+dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:8px 14px;font-size:.93rem}
+dt{font-weight:700}
+dd{margin:0;color:var(--muted)}
+.teacher{margin-top:20px;font-size:.85rem;color:var(--muted);max-width:90ch}
+.creator{margin-top:12px;font-size:.88rem;color:var(--muted)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+
+
+/* ================= practice screen ================= */
+.screen{position:relative;height:660px;border-radius:6px;overflow:hidden;color:#1f2328;font-size:13px;line-height:1.4;display:flex;flex-direction:column}
+.screen.win{font-family:"Segoe UI",system-ui,sans-serif;background:linear-gradient(160deg,#5b93d6,#1d4f9b)}
+.screen.mac{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;background:linear-gradient(170deg,#3e5aa8,#b0679b)}
+.screen button,.screen input,.screen select{font:inherit;color:inherit}
+.screen button{cursor:pointer}
+.mbar{height:24px;flex:none;background:rgba(240,238,246,.92);display:flex;align-items:center;gap:2px;padding:0 8px;font-size:12.5px;user-select:none}
+.mbar span{padding:2px 9px}.mbar .r{margin-left:auto}
+.desk{flex:1;min-height:0;position:relative}
+.mac .desk{margin-bottom:62px}
+.app{position:absolute;inset:6px 8px 6px;background:#fff;border-radius:8px;box-shadow:0 14px 40px rgba(0,0,0,.35);display:none;flex-direction:column;overflow:hidden}
+.win .app{inset:0;border-radius:0}
+.app.on{display:flex}
+.atb{height:34px;flex:none;display:flex;align-items:center;gap:10px;padding:0 0 0 12px;font-size:12.5px;user-select:none}
+.atb .t{flex:1;text-align:center;font-weight:600}
+.atb .ctl{display:flex}.atb .ctl span{width:40px;height:34px;display:grid;place-items:center}
+.lights{display:flex;gap:7px}
+.lights i{width:12px;height:12px;border-radius:50%;display:block}
+.lights i:nth-child(1){background:#ff5f57}.lights i:nth-child(2){background:#febc2e}.lights i:nth-child(3){background:#28c840}
+/* browser */
+#aWeb .atb{background:#e8eaed}
+.addr{height:40px;flex:none;display:flex;align-items:center;gap:10px;padding:0 12px;border-bottom:1px solid #dadce0;background:#fff;user-select:none}
+.addr .url{flex:1;height:28px;border-radius:14px;background:#f1f3f4;display:flex;align-items:center;padding:0 14px;color:#444;font-size:12px}
+.zcon{width:32px;height:30px;border:1px solid transparent;border-radius:6px;background:none;display:grid;place-items:center;position:relative}
+.zcon:hover{background:#eef0f3;border-color:#d0d4d9}
+.zcon svg{width:22px;height:22px}
+.cpop{position:absolute;right:12px;top:78px;width:270px;background:#fff;border:1px solid #d0d4d9;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.2);padding:12px 14px;z-index:5;font-size:12.5px}
+.cpop b{display:block;margin-bottom:4px}
+.wpage{flex:1;overflow:auto;background:#fafafa}
+.mast{background:#16425b;color:#fff;padding:12px 40px;font-family:Georgia,serif;font-size:22px;font-weight:700;letter-spacing:.02em}
+.art{max-width:620px;margin:0 auto;padding:22px 30px 40px;font-family:Georgia,serif;font-size:15px;line-height:1.6;color:#222}
+.art h2{font-size:26px;line-height:1.2;margin:0 0 8px}
+.art .by{font-family:Arial,sans-serif;font-size:12.5px;color:#555;margin-bottom:16px}
+/* zotero */
+#aZot .atb{background:#f2f2f2;border-bottom:1px solid #ddd}
+.ztool{height:42px;flex:none;display:flex;align-items:center;gap:6px;padding:0 10px;border-bottom:1px solid #ddd;background:#fbfbfb;user-select:none;position:relative}
+.zb{height:30px;min-width:32px;border:1px solid transparent;border-radius:5px;background:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 6px;font-size:16px}
+.zb:hover{background:#ececec;border-color:#d6d6d6}
+.zb small{font-size:11px;color:#555}
+.zsearch{margin-left:auto;width:220px;height:28px;border:1px solid #ccc;border-radius:5px;padding:0 8px;color:#888;display:flex;align-items:center;font-size:12px}
+.zcols{flex:1;min-height:0;display:grid;grid-template-columns:200px 1fr 300px}
+.zleft{border-right:1px solid #ddd;background:#f6f6f6;overflow:auto;padding:6px 0;user-select:none}
+.zl{width:100%;border:0;background:none;text-align:left;padding:6px 12px;display:flex;align-items:center;gap:8px}
+.zl:hover{background:#e9e9e9}
+.zl.on{background:#cfe0f7}
+.zl.sub{padding-left:28px}
+.zl.drop{outline:2px dashed #2f6fd0;outline-offset:-2px}
+.zmid{overflow:auto;min-width:0}
+.zt{width:100%;border-collapse:collapse;font-size:12.5px;user-select:none}
+.zt th{text-align:left;font-weight:600;color:#555;padding:6px 10px;border-bottom:1px solid #ddd;background:#fafafa;position:sticky;top:0}
+.zt td{padding:6px 10px;border-bottom:1px solid #f0f0f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+.zt tr.it{cursor:default}
+.zt tr.it:hover td{background:#f3f7fd}
+.zt tr.on td{background:#2f6fd0;color:#fff}
+.zempty{padding:30px;color:#777;text-align:center}
+.zright{border-left:1px solid #ddd;overflow:auto;padding:12px 14px;background:#fff}
+.zright h4{margin:0 0 10px;font-size:14px}
+.zf{display:grid;grid-template-columns:86px 1fr;gap:6px 8px;align-items:center;font-size:12.5px}
+.zf label{color:#666;text-align:right}
+.zf input,.zf select{border:1px solid transparent;border-radius:4px;padding:3px 6px;width:100%;background:#fff;color:#111}
+.zf input:hover{border-color:#ddd}
+.zf input:focus,.zf select:focus{border-color:#2f6fd0;outline:0;box-shadow:0 0 0 2px rgba(47,111,208,.15)}
+.zf .au{display:flex;gap:4px;align-items:center}
+.zf .au input{flex:1;min-width:0}
+.mini{border:0;background:none;width:22px;height:22px;border-radius:4px;color:#666;font-size:14px;flex:none}
+.mini:hover{background:#eee}
+.zmerge{background:#f6f9ff;border:1px solid #cfe0f7;border-radius:8px;padding:14px}
+.zmenu{position:absolute;z-index:8;background:#fff;border:1px solid #ccc;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:4px;min-width:200px;font-size:12.5px}
+.zmenu button{display:block;width:100%;border:0;background:none;text-align:left;padding:6px 10px;border-radius:4px}
+.zmenu button:hover{background:#2f6fd0;color:#fff}
+.zmenu .hd{padding:4px 10px;color:#777;font-size:11px}
+.zmenu hr{border:0;border-top:1px solid #eee;margin:3px 0}
+/* word */
+#aWord .atb{background:#185abd;color:#fff}
+.mac #aWord .atb{background:#e9e9e9;color:#222}
+.rtabs{flex:none;display:flex;gap:2px;padding:0 10px;background:#f3f3f3;border-bottom:1px solid #ddd;user-select:none}
+.rtabs button{border:0;background:none;padding:7px 12px;border-bottom:3px solid transparent;color:#333}
+.rtabs button.on{border-bottom-color:#185abd;color:#185abd;font-weight:600}
+.rbody{height:78px;flex:none;display:flex;align-items:stretch;gap:4px;padding:6px 10px;background:#f9f9f9;border-bottom:1px solid #ddd;user-select:none}
+.rb{border:1px solid transparent;background:none;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px 10px;font-size:11.5px;min-width:76px;color:#222}
+.rb:hover{background:#e8eef8;border-color:#c9d6ea}
+.rb .ic{width:28px;height:28px;border-radius:5px;display:grid;place-items:center;font-size:15px;font-weight:800;color:#fff}
+.rsep{width:1px;background:#ddd;margin:4px 6px}
+.rmuted{color:#888;font-size:12px;align-self:center;padding:0 10px}
+.wcanvas{flex:1;overflow:auto;background:#e9ebee;padding:18px 0;position:relative}
+.wdoc{width:560px;max-width:92%;margin:0 auto;background:#fff;min-height:420px;padding:36px 52px;box-shadow:0 1px 4px rgba(0,0,0,.18);font-family:Calibri,Carlito,sans-serif;font-size:15px;line-height:1.55;outline:0;color:#111}
+.wdoc h1{font-size:24px;color:#1f3864;margin:0 0 10px;font-weight:400}
+.wdoc h2{font-size:18px;color:#2f5496;margin:18px 0 6px;font-weight:400}
+.wdoc p{margin:0 0 10px}
+.zcit{background:#e8e8e8;border-radius:2px;padding:0 1px;cursor:pointer}
+.zcit.sel{background:#c9dbf6;outline:1px solid #2f6fd0}
+.zbib{background:#f0f0f0;padding:4px 6px;border-radius:2px;cursor:default}
+.zbib p{margin:0 0 6px;padding-left:28px;text-indent:-28px}
+.cwrap{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:470px;z-index:6}
+.cbar{background:#fff;border:2px solid #cc2936;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;align-items:center;gap:8px;padding:6px 8px}
+.zlogo{width:24px;height:24px;border-radius:4px;background:#cc2936;color:#fff;font-weight:800;display:grid;place-items:center;flex:none}
+.cin{flex:1;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.cin input{flex:1;min-width:140px;border:0;outline:0;padding:4px;color:#111;background:none}
+.chipz{background:#dbe7fb;border-radius:4px;padding:2px 8px;border:0;font-size:12.5px}
+.chipz:hover{background:#c5d8f8}
+.cres{background:#fff;border:1px solid #ccc;border-top:0;border-radius:0 0 6px 6px;box-shadow:0 10px 24px rgba(0,0,0,.18);max-height:220px;overflow:auto}
+.cres button{display:block;width:100%;text-align:left;border:0;background:none;padding:7px 12px;border-bottom:1px solid #f0f0f0}
+.cres button:hover,.cres button.first{background:#eef4fd}
+.cres small{color:#666}
+.chelp{font-size:11.5px;color:#444;background:#fffbe6;border:1px solid #f0e2a0;border-radius:5px;padding:5px 8px;margin-top:6px}
+.cpage{background:#fff;border:1px solid #ccc;border-radius:6px;box-shadow:0 10px 24px rgba(0,0,0,.18);padding:10px;margin-top:6px;display:flex;gap:8px;align-items:center}
+.cpage input{width:80px;border:1px solid #ccc;border-radius:4px;padding:4px 6px}
+/* dialogs */
+.modal{position:absolute;inset:0;background:rgba(0,0,0,.3);display:grid;place-items:center;z-index:20}
+.dlg{width:430px;max-width:94%;background:#fff;border-radius:8px;box-shadow:0 24px 70px rgba(0,0,0,.4);overflow:hidden}
+.dlg h4{margin:0;padding:14px 18px 6px;font-size:15px}
+.dlg .bd{padding:6px 18px 10px;display:flex;flex-direction:column;gap:8px}
+.dlg .bd input[type=text],.dlg select{border:1px solid #bbb;border-radius:4px;padding:6px 8px;width:100%;background:#fff;color:#111}
+.dlg .ft{display:flex;justify-content:flex-end;gap:8px;padding:10px 18px;border-top:1px solid #eee;background:#fafafa}
+.stl{border:1px solid #ccc;border-radius:4px;max-height:130px;overflow:auto}
+.stl button{display:block;width:100%;text-align:left;border:0;background:none;padding:6px 10px}
+.stl button.on{background:#2f6fd0;color:#fff}
+.btn{border:1px solid #bbb;background:#fff;border-radius:5px;padding:5px 14px;font-weight:600}
+.btn:hover{background:#f3f3f3}
+.btn.p{background:#2f6fd0;border-color:#2f6fd0;color:#fff}
+.btn.p:hover{background:#285fb3}
+.taskbar{height:40px;flex:none;background:rgba(232,238,245,.96);display:flex;align-items:center;justify-content:center;gap:6px;position:relative;user-select:none}
+.ti{width:36px;height:34px;border:0;border-radius:6px;background:none;display:grid;place-items:center;position:relative}
+.ti:hover{background:rgba(0,0,0,.06)}
+.ti span{width:24px;height:24px;border-radius:5px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px}
+.ti::after{content:"";position:absolute;bottom:1px;left:14px;right:14px;height:3px;border-radius:2px;background:#999}
+.ti.on::after{background:#1a73c8;left:10px;right:10px}
+.taskbar .clock{position:absolute;right:12px;text-align:right;font-size:11px;line-height:1.25}
+.dock{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);padding:6px 10px;background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.45);border-radius:16px;display:flex;gap:8px;z-index:5}
+.dock button{width:42px;height:42px;border-radius:10px;border:0;display:grid;place-items:center;color:#fff;font-weight:800;position:relative;font-size:16px}
+.dock button::after{content:"";position:absolute;bottom:-6px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#333}
+#toasts{position:absolute;left:0;right:0;bottom:56px;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;z-index:60}
+.toast{background:rgba(28,32,36,.92);color:#fff;padding:9px 16px;border-radius:8px;font-size:13px;max-width:72%;text-align:center;animation:tin .25s ease}
+.toast.ok{background:#1e7a3e}
+@keyframes tin{from{opacity:0;transform:translateY(6px)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.92rem;color:var(--accent);text-decoration:none;margin-bottom:10px">← Alle øvelser</a>
+  <header class="top">
+    <div>
+      <div class="eyebrow">Digitale ferdigheter · Zotero</div>
+      <h1 class="pt">Kilder med <span class="hl">Zotero</span></h1>
+      <p class="lead">Zotero samler kildene dine og lager henvisninger og litteraturliste i Word for deg. Her øver du på en særemneoppgave om skjermbruk: samle kilder, rette feil og sitere med APA 7. Kildene er oppdiktet.</p>
+    </div>
+    <div class="osbar">Hva slags maskin har du?
+      <div class="seg" role="group" aria-label="Velg maskin"><button data-os="win" aria-pressed="false">PC</button><button data-os="mac" aria-pressed="false">Mac</button></div>
+    </div>
+  </header>
+  <p class="narrow-note">Øvelsen fungerer best på en datamaskin med mus og tastatur. Skjermen under kan skyves sidelengs.</p>
+  <div class="work">
+    <div class="stage"><div class="bezel"><div class="screen" id="screen"></div></div></div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+  <section class="ref">
+    <div class="card">
+      <h3>Ord du bør kunne</h3>
+      <dl>
+        <dt>Element</dt><dd>En kilde i Zotero, for eksempel en bok eller en nettside.</dd>
+        <dt>Samling</dt><dd>En mappe i Zotero. Lag én for hver oppgave.</dd>
+        <dt>Connector</dt><dd>Zotero-knappen i nettleseren. Lagrer siden du er på.</dd>
+        <dt>Tryllestaven</dt><dd>Legger til en kilde med ISBN eller DOI.</dd>
+        <dt>Henvisning</dt><dd>Parentesen i teksten, for eksempel (Lund, 2023, s. 45).</dd>
+        <dt>Litteraturliste</dt><dd>Listen over alle kildene, til slutt i oppgaven.</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h3>Knappene i Word</h3>
+      <table>
+        <tr><td><b>Add/Edit Citation</b></td><td>Sett inn eller endre en henvisning</td></tr>
+        <tr><td><b>Add/Edit Bibliography</b></td><td>Sett inn litteraturlisten</td></tr>
+        <tr><td><b>Refresh</b></td><td>Oppdater etter endringer i Zotero</td></tr>
+        <tr><td><b>Document Preferences</b></td><td>Velg referansestil og språk</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Gode vaner</h3>
+      <ul>
+        <li>Lag en samling for hver oppgave før du begynner å lagre kilder.</li>
+        <li>Sjekk alltid kildeinformasjonen. Zotero henter ikke alltid riktig.</li>
+        <li>Rett feil i Zotero, ikke i Word. Klikk så <b>Refresh</b>.</li>
+        <li>Skriv aldri direkte i henvisningene eller litteraturlisten.</li>
+        <li>Velg APA 7 og <b>Norsk (bokmål)</b>, så blir det «og» og «s.» i teksten.</li>
+      </ul>
+    </div>
+  </section>
+  <p class="teacher">Til læreren: Øvingsversjonen av Zotero er forenklet. Kildene og nettsiden er oppdiktet, og APA 7 er gjengitt i forenklet form. Noen knapper i Word står på engelsk, slik de ofte gjør i ekte Zotero. Fremgangen lagres ikke. Hver gang siden åpnes eller lastes inn på nytt, starter alle oppgavene fra begynnelsen.</p>
+  <p class="creator">Laget av <b>Silja Nordvik</b> ved Sauda vgs.</p>
+</div>
+
+<script>
+const ART={type:"avis",title:"Ungdom ser mindre på TV enn før",au:[["Moe","Lene"]],date:"12.03.2024",site:"Skolenytt",url:"https://skolenytt.eksempel.no/ungdom-tv"};
+const ISBN="9788245044567";
+const BOOK={type:"bok",title:"Skjermbruk og læring",au:[["Lund","Ingrid"]],date:"2023",edition:"1. utg.",place:"Bergen",publisher:"Fagbokforl.",isbn:ISBN};
+const DOC0=`<h1>Skjermbruk blant ungdom</h1><p>Ungdom bruker stadig mer tid foran skjermen. Samtidig ser de mindre på vanlig TV enn før.</p><p>Mye skjermbruk kan gå ut over søvn og konsentrasjon. Derfor er det viktig å snakke om gode skjermvaner.</p><h2>Litteraturliste</h2><p><br></p>`;
+const fresh=()=>({os:/Mac/.test(navigator.userAgent)?"mac":"win",m:0,flags:{},app:"zot",colls:[],seq:10,prefs:null,
+  items:[{id:"i1",type:"bok",title:"Sosiale medier og ungdom",au:[["Hansen","Tor"]],date:"2021",edition:"",place:"Oslo",publisher:"Universitetsforlaget",isbn:"9788215031234",coll:[]},
+         {id:"i2",type:"bok",title:"Sosiale medier og ungdom",au:[["Hansen","Tor"]],date:"2021",edition:"",place:"Oslo",publisher:"Universitetsforlaget",isbn:"",coll:[]},
+         {id:"i3",type:"bok",title:"Digital dømmekraft",au:[["Berg","Nina"]],date:"2022",edition:"2",place:"Oslo",publisher:"Cappelen Damm",isbn:"9788202712345",coll:[]}]});
+let S=fresh();
+let ui;const ui0=()=>({hint:false,resetAsk:false,view:"lib",sel:null,menu:null,dlg:null,plus:false,cpop:null,wtab:"hjem",cbar:null,range:null,editCit:null,prefSel:{style:"apa",lang:"nb"}});ui=ui0();
+let DOCHTML=DOC0;
+const MAC=()=>S.os==="mac";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const nrm=s=>String(s||"").trim().toLowerCase();
+const RC=()=>MAC()?"høyreklikk (klikk med to fingre)":"høyreklikk";
+const collSE=()=>S.colls.find(c=>nrm(c)==="særemne");
+const art=()=>S.items.find(i=>i.url===ART.url);
+const book=()=>S.items.find(i=>i.isbn===ISBN);
+const dupGroups=()=>{const g={};S.items.forEach(i=>{const k=nrm(i.title)+"|"+nrm((i.au[0]||[])[0]);(g[k]=g[k]||[]).push(i)});return Object.values(g).filter(x=>x.length>1)};
+const doc=()=>$("wdoc");
+const cits=()=>doc()?[...doc().querySelectorAll(".zcit")].map(c=>JSON.parse(c.dataset.c)):[];
+
+/* ---------- missions ---------- */
+const M=[
+ {t:"Lag samlingen «Særemne»",d:"En samling er en mappe i Zotero. Lag én til særemneoppgaven før du begynner å lagre kilder.",h:()=>`Klikk mappeikonet <b>Ny samling</b> øverst i Zotero, eller ${RC()} på <b>Mitt bibliotek</b> og velg <b>Ny samling</b>. Skriv <b>Særemne</b> og klikk <b>OK</b>.`,ok:()=>!!collSE()},
+ {t:"Lagre artikkelen fra nettleseren",d:"Lagre artikkelen «Ungdom ser mindre på TV enn før» i samlingen Særemne.",h:()=>"Klikk på <b>Særemne</b> i Zotero, så havner kilden der. Bytt til <b>nettleseren</b> nederst og klikk på <b>Zotero-ikonet</b> til høyre for adressefeltet. Havnet den i Mitt bibliotek, kan du dra den over på Særemne.",ok:()=>{const a=art();return !!a&&!!collSE()&&a.coll.includes(collSE())}},
+ {t:"Legg til en bok med ISBN",d:`Du har lånt boka «Skjermbruk og læring». På baksiden står ISBN <b>978-82-450-4456-7</b>. Legg den til i Zotero.`,h:()=>"Klikk <b>tryllestaven</b> øverst i Zotero (Legg til element med identifikator). Skriv eller lim inn ISBN-nummeret og trykk <kbd>Enter</kbd>.",ok:()=>!!book()},
+ {t:"Rett feilene i boka",d:"Zotero hentet feil informasjon. Forlaget skal være <b>Fagbokforlaget</b>, ikke «Fagbokforl.». Dette er en førsteutgave, og da skal feltet <b>Utgave</b> være tomt.",h:()=>"Klikk på boka i listen. I feltene til høyre retter du <b>Forlag</b> til Fagbokforlaget og sletter alt i <b>Utgave</b>.",ok:()=>{const b=book();return !!b&&b.publisher.trim()==="Fagbokforlaget"&&!b.edition.trim()}},
+ {t:"Legg til en nettside for hånd",d:"Legg til nettsiden <b>«Råd om skjermtid»</b> fra <b>Ungdomsrådet</b>, publisert i <b>2025</b>. Fyll inn tittel, forfatter og dato.",h:()=>"Klikk den <b>grønne pluss-knappen</b> (Nytt element) og velg <b>Nettside</b>. Skriv tittelen, skriv Ungdomsrådet i forfatterfeltet (Etternavn) og 2025 i <b>Dato</b>.",ok:()=>S.items.some(i=>i.type==="nettside"&&i.title.trim()&&(i.au[0]||[])[0]&&/\d{4}/.test(i.date))},
+ {t:"Slå sammen dobbeltkilder",d:"Boka «Sosiale medier og ungdom» ligger to ganger i biblioteket. Slå dem sammen til én.",h:()=>"Klikk <b>Dupliserte elementer</b> til venstre. Velg boka og klikk <b>Slå sammen 2 elementer</b> til høyre.",ok:()=>!dupGroups().length},
+ {t:"Velg APA 7 på norsk i Word",d:"Gå til Word. Velg referansestilen <b>APA 7th edition</b> og språket <b>Norsk (bokmål)</b> for dokumentet.",h:()=>"Bytt til <b>Word</b> nederst og klikk fanen <b>Zotero</b>. Klikk <b>Document Preferences</b> (eller Add/Edit Citation første gang). Velg <b>American Psychological Association 7th edition</b>, sett språket til <b>Norsk (bokmål)</b> og klikk <b>OK</b>.",ok:()=>!!S.prefs&&S.prefs.style==="apa"&&S.prefs.lang==="nb"},
+ {t:"Sett inn en henvisning til artikkelen",d:"Setningen «… ser de mindre på vanlig TV enn før» bygger på artikkelen. Sett inn en henvisning før punktum.",h:()=>"Klikk rett etter ordet <b>før</b> (før punktumet) i første avsnitt. Klikk <b>Add/Edit Citation</b>. Skriv <b>tv</b> eller <b>Moe</b> i den røde linjen, velg artikkelen og trykk <kbd>Enter</kbd>.",ok:()=>cits().some(c=>c.some(x=>art()&&x.id===art().id))},
+ {t:"Henvis til boka med sidetall",d:"Setningen om søvn og konsentrasjon står på side 45 i «Skjermbruk og læring». Sett inn en henvisning med sidetall.",h:()=>"Klikk rett etter <b>konsentrasjon</b>. Klikk <b>Add/Edit Citation</b>, søk etter <b>Lund</b> og velg boka. Klikk på den blå kilden i den røde linjen, skriv <b>45</b> i <b>Side</b> og klikk <b>OK</b>. Trykk <kbd>Enter</kbd>.",ok:()=>cits().some(c=>c.some(x=>book()&&x.id===book().id&&String(x.p||"").trim()))},
+ {t:"Lag litteraturlisten",d:"Sett inn litteraturlisten under overskriften «Litteraturliste».",h:()=>"Klikk i den tomme linjen under <b>Litteraturliste</b>. Klikk <b>Add/Edit Bibliography</b>.",ok:()=>!!(doc()&&doc().querySelector(".zbib"))},
+ {t:"Rett forfatternavnet og oppdater",d:"I nettleseren står det at artikkelen er skrevet av <b>Lene Moen</b>, men Zotero lagret «Moe». Rett navnet i Zotero, og oppdater Word.",h:()=>"Gå til Zotero, klikk på artikkelen og rett etternavnet til <b>Moen</b>. Gå tilbake til Word og klikk <b>Refresh</b> i Zotero-fanen. Ikke rett i Word!",ok:()=>S.flags.moen}
+];
+function check(){let adv=false;while(S.m<M.length&&M[S.m].ok()){S.m++;adv=true}
+  if(adv){ui.hint=false;toast(S.m>=M.length?"Alle oppdrag fullført!":"✓ Oppdrag fullført","ok")}renderPanel(adv)}
+const panel=$("panel");
+function renderPanel(pop){
+  const n=M.length,m=Math.min(S.m,n);
+  let h=`<div class="prog"><span>Oppdrag <b>${Math.min(m+1,n)}</b> av ${n}</span><div class="bar"><i style="width:${m/n*100}%"></i></div></div>`;
+  if(S.m>=n)h+=`<div class="fin"><h2>Du klarte alt!</h2><p>Du kan samle kilder, rette kildeinformasjon, sitere med sidetall og lage litteraturliste med Zotero. Vis læreren din skjermen.</p></div>`;
+  else{const c=M[m];h+=`<div class="now${pop?" pop":""}"><div class="eyebrow">Ditt oppdrag nå</div><h2>${c.t}</h2><p>${c.d}</p><button class="hintbtn" data-p="hint" aria-expanded="${ui.hint}">${ui.hint?"Skjul hint":"Vis hint"}</button>${ui.hint?`<div class="hint">${c.h()}</div>`:""}</div>`}
+  h+=`<ol class="mlist">${M.map((x,i)=>`<li class="${i<S.m?"done":i===S.m?"cur":""}"><span class="n">${i<S.m?"✓":i+1}</span><span>${x.t}</span></li>`).join("")}</ol>`;
+  h+=`<div class="reset">${ui.resetAsk?`Alt tilbakestilles. Sikker? <button class="warn" data-p="resetyes">Ja, start på nytt</button><button data-p="resetno">Avbryt</button>`:`<button data-p="reset">Start på nytt</button>`}</div>`;
+  panel.innerHTML=h;
+}
+panel.addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;const p=b.dataset.p;
+  if(p==="hint")ui.hint=!ui.hint;if(p==="reset")ui.resetAsk=true;if(p==="resetno")ui.resetAsk=false;
+  if(p==="resetyes"){const os=S.os;S=fresh();S.os=os;ui=ui0();DOCHTML=DOC0;build();return}
+  renderPanel()});
+
+/* ---------- APA formatting ---------- */
+const MND={nb:["januar","februar","mars","april","mai","juni","juli","august","september","oktober","november","desember"],en:["January","February","March","April","May","June","July","August","September","October","November","December"]};
+const yr=i=>(String(i.date).match(/\d{4}/)||[null])[0];
+const L=()=>S.prefs&&S.prefs.lang==="nb"?"nb":"en";
+function inText(i){const a=i.au.filter(x=>x[0]);const l=L();const y=yr(i)||(l==="nb"?"u.å.":"n.d.");
+  let n=a.length===0?`«${i.title}»`:a.length===1?a[0][0]:a.length===2?`${a[0][0]} ${l==="nb"?"og":"&"} ${a[1][0]}`:`${a[0][0]} ${l==="nb"?"mfl.":"et al."}`;return [n,y]}
+function fmtCit(list){const st=(S.prefs||{}).style||"apa",l=L();
+  const parts=list.map(x=>{const i=S.items.find(y=>y.id===x.id);if(!i)return "?";const [n,y]=inText(i);const p=String(x.p||"").trim();
+    if(st==="mla")return `${n}${p?" "+p:""}`;if(st==="apa")return `${n}, ${y}${p?`, ${l==="nb"?"s.":"p."} ${p}`:""}`;return `${n} ${y}${p?", "+p:""}`});
+  return `(${parts.join("; ")})`}
+function auList(i){const a=i.au.filter(x=>x[0]).map(([la,fi])=>fi?`${la}, ${fi.split(/[\s-]+/).filter(Boolean).map(w=>w[0].toUpperCase()+".").join(" ")}`:la);
+  if(a.length<=1)return a[0]||"";return a.slice(0,-1).join(", ")+", & "+a.at(-1)}
+function bibEntry(i){const l=L(),y=yr(i)||(l==="nb"?"u.å.":"n.d."),au=auList(i);const lead=au?`${esc(au)} (`:"";
+  const dm=String(i.date).match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+  if(i.type==="bok"){const ed=i.edition.trim().replace(/\D+$/,"").replace(/\.\s*utg$/,"");return `${au?esc(au)+" ":""}(${y}). <i>${esc(i.title)}</i>${ed?` (${esc(ed)}. ${l==="nb"?"utg.":"ed."})`:""}. ${esc(i.publisher)}.`}
+  if(i.type==="avis"){const d=dm?`, ${l==="nb"?`${+dm[1]}. ${MND.nb.at(+dm[2]-1)}`:`${MND.en.at(+dm[2]-1)} ${+dm[1]}`}`:"";return `${au?esc(au)+" ":""}(${y}${d}). ${esc(i.title)}. <i>${esc(i.site)}</i>. ${esc(i.url)}`}
+  return `${au?esc(au)+" ":""}(${y}). <i>${esc(i.title)}</i>.${i.site&&nrm(i.site)!==nrm((i.au[0]||[])[0])?" "+esc(i.site)+".":""}${i.url?" "+esc(i.url):""}`}
+function renderFields(){const d=doc();if(!d)return;const used=new Map();
+  d.querySelectorAll(".zcit").forEach(c=>{const list=JSON.parse(c.dataset.c);c.textContent=fmtCit(list);list.forEach(x=>used.set(x.id,1))});
+  const b=d.querySelector(".zbib");if(b){const its=[...used.keys()].map(id=>S.items.find(i=>i.id===id)).filter(Boolean).sort((a,c)=>(auList(a)||a.title).localeCompare(auList(c)||c.title,"nb")||String(yr(a)).localeCompare(String(yr(c))));
+    b.innerHTML=its.length?its.map(i=>`<p>${bibEntry(i)}</p>`).join(""):`<p>{Litteraturlisten er tom. Sett inn henvisninger først.}</p>`}
+  const a=art();if(a&&nrm(a.au[0]&&a.au[0][0])==="moen"&&[...d.querySelectorAll(".zcit")].some(c=>/Moen/.test(c.textContent)))S.flags.moen=true;
+  DOCHTML=d.innerHTML}
+
+/* ---------- screen ---------- */
+const screen=$("screen");
+const ZICON=`<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" fill="#cc2936"/><path d="M8 8h8l-8 8h8" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>`;
+function tb(t){return `<div class="atb">${MAC()?`<span class="lights"><i></i><i></i><i></i></span>`:""}<span class="t">${t}</span>${MAC()?`<span style="width:60px"></span>`:`<span class="ctl"><span>─</span><span>▢</span><span>✕</span></span>`}</div>`}
+function build(){
+  if(doc())DOCHTML=doc().innerHTML;
+  screen.className="screen "+S.os;
+  document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.os===S.os));
+  const appN={web:"Nettleser",zot:"Zotero",word:"Word"};
+  screen.innerHTML=(MAC()?`<div class="mbar"><span style="font-weight:700" id="mapp">${appN[S.app]}</span><span>Arkiv</span><span>Rediger</span><span>Vis</span><span>Vindu</span><span>Hjelp</span><span class="r">tir. 8. des. 20:05</span></div>`:"")+
+  `<div class="desk">
+   <div class="app" id="aWeb">${tb("Ungdom ser mindre på TV enn før – Skolenytt")}<div class="addr"><span style="color:#999">‹ ›</span><span class="url">🔒 skolenytt.eksempel.no/ungdom-tv</span><button class="zcon" data-a="connector" title="Lagre i Zotero (Avisartikkel)" aria-label="Lagre i Zotero">${ZICON}</button></div>
+    <div class="wpage"><div class="mast">Skolenytt</div><div class="art"><h2>Ungdom ser mindre på TV enn før</h2><div class="by">Av <b>Lene Moen</b> · 12. mars 2024</div><p>Unge mellom 16 og 19 år bruker mer tid på mobilen enn noen gang. Samtidig har tiden de bruker på vanlig TV, falt kraftig de siste ti årene.</p><p>– Ungdom ser fortsatt mye film og serier, men de gjør det på mobilen og når det passer dem, sier forskeren i artikkelen.</p><p>Mange sier også at de sover dårligere når de bruker mobilen sent på kvelden.</p></div></div><div id="cpopw"></div></div>
+   <div class="app" id="aZot">${tb("Zotero")}<div class="ztool"><button class="zb" data-a="newcoll" title="Ny samling">📁<small>+</small></button><span style="width:1px;height:22px;background:#ddd;margin:0 6px"></span><button class="zb" data-a="plus" title="Nytt element"><span style="color:#2e9b48;font-size:20px;font-weight:800">⊕</span><small>▾</small></button><button class="zb" data-a="nope" title="Legg til vedlegg">📎</button><button class="zb" data-a="wand" title="Legg til element med identifikator">🪄</button><span class="zsearch">🔍 Alle felt og merker</span><button class="zb" data-a="sync" title="Synkroniser" style="color:#2e9b48">⟳</button><div id="plusm"></div></div>
+    <div class="zcols"><div class="zleft" id="zleft"></div><div class="zmid" id="zmid"></div><div class="zright" id="zright"></div></div></div>
+   <div class="app" id="aWord">${tb("Skjermbruk blant ungdom – Word")}<div class="rtabs" id="rtabs"></div><div class="rbody" id="rbody"></div>
+    <div class="wcanvas" id="wcanvas"><div class="wdoc" id="wdoc" contenteditable="true" spellcheck="false" aria-label="Dokument">${DOCHTML}</div><div id="cbarw"></div></div></div>
+  </div><div id="ov"></div>`+
+  (MAC()?`<div class="dock">${dockBtn("web")}${dockBtn("zot")}${dockBtn("word")}</div>`:`<div class="taskbar"><button class="ti" data-a="nope"><span style="background:#1a73c8">⊞</span></button>${tbBtn("web")}${tbBtn("zot")}${tbBtn("word")}<span class="clock">20:05<br>08.12.2026</span></div>`)+`<div id="toasts"></div>`;
+  doc().querySelectorAll(".zcit,.zbib").forEach(x=>x.contentEditable="false");
+  showApp();renderZot();renderWordUI();renderOv();renderPanel();
+}
+const APPI={web:["🌐","#e8eaed","#1a73e8","Nettleser"],zot:["Z","#cc2936","#fff","Zotero"],word:["W","#185abd","#fff","Word"]};
+const tbBtn=k=>`<button class="ti" id="ti-${k}" data-a="app" data-k="${k}" title="${APPI[k][3]}" aria-label="${APPI[k][3]}"><span style="background:${APPI[k][1]};color:${APPI[k][2]}">${APPI[k][0]}</span></button>`;
+const dockBtn=k=>`<button data-a="app" data-k="${k}" title="${APPI[k][3]}" aria-label="${APPI[k][3]}" style="background:${APPI[k][1]};color:${APPI[k][2]}">${APPI[k][0]}</button>`;
+function showApp(){["web","zot","word"].forEach(k=>{$({web:"aWeb",zot:"aZot",word:"aWord"}[k]).classList.toggle("on",S.app===k);const t=$("ti-"+k);if(t)t.classList.toggle("on",S.app===k)});if($("mapp"))$("mapp").textContent={web:"Nettleser",zot:"Zotero",word:"Word"}[S.app]}
+
+/* Zotero */
+const TYPEN={bok:"Bok",avis:"Avisartikkel",nettside:"Nettside"};
+function viewItems(){if(ui.view==="lib")return S.items;if(ui.view==="dup")return dupGroups().map(g=>g[0]);return S.items.filter(i=>i.coll.includes(ui.view))}
+function renderZot(){
+  $("zleft").innerHTML=`<button class="zl${ui.view==="lib"?" on":""}" data-a="view" data-k="lib" data-drop="lib">📚 Mitt bibliotek</button>${S.colls.map(c=>`<button class="zl sub${ui.view===c?" on":""}" data-a="view" data-k="${esc(c)}" data-drop="${esc(c)}">📁 ${esc(c)}</button>`).join("")}<button class="zl${ui.view==="dup"?" on":""}" data-a="view" data-k="dup">🗂 Dupliserte elementer</button><button class="zl" data-a="nope">📄 Ikke-arkiverte elementer</button><button class="zl" data-a="nope">🗑 Papirkurv</button>`;
+  const its=viewItems().slice().sort((a,b)=>a.title.localeCompare(b.title,"nb"));
+  $("zmid").innerHTML=its.length?`<table class="zt"><tr><th>Tittel</th><th>Forfatter</th><th>År</th></tr>${its.map(i=>`<tr class="it${ui.sel===i.id?" on":""}" data-a="sel" data-k="${i.id}" draggable="true" data-drag="${i.id}"><td>${i.type==="bok"?"📕":i.type==="avis"?"📰":"🌐"} ${esc(i.title)||"<i>Uten tittel</i>"}</td><td>${esc((i.au[0]||[])[0])}${i.au.length>1?" mfl.":""}</td><td>${esc(yr(i)||"")}</td></tr>`).join("")}</table>`:`<div class="zempty">${ui.view==="dup"?"Ingen dupliserte elementer.":"Ingen elementer her ennå."}</div>`;
+  renderRight();
+}
+function renderRight(){const r=$("zright");
+  if(ui.view==="dup"){const g=dupGroups().find(x=>x[0].id===ui.sel);r.innerHTML=g?`<div class="zmerge"><b>${g.length} elementer er like</b><p style="margin:6px 0 12px;color:#555">«${esc(g[0].title)}» av ${esc(g[0].au[0][0])}. Zotero beholder det eldste og slår sammen informasjonen.</p><button class="btn p" data-a="merge">Slå sammen ${g.length} elementer</button></div>`:`<div class="zempty">Velg et element i listen.</div>`;return}
+  const i=S.items.find(x=>x.id===ui.sel);if(!i){r.innerHTML=`<div class="zempty">${viewItems().length} elementer i denne visningen</div>`;return}
+  const f=(lab,k)=>`<label for="zf-${k}">${lab}</label><input id="zf-${k}" data-f="${k}" value="${esc(i[k])}" autocomplete="off">`;
+  r.innerHTML=`<h4>Info</h4><div class="zf"><label for="zf-type">Elementtype</label><select id="zf-type" data-f="type">${Object.entries(TYPEN).map(([k,v])=>`<option value="${k}"${i.type===k?" selected":""}>${v}</option>`).join("")}</select>
+    ${f("Tittel","title")}
+    ${i.au.map((a,n)=>`<label>Forfatter</label><span class="au"><input data-au="${n}" data-p="0" value="${esc(a[0])}" placeholder="Etternavn" aria-label="Etternavn"><input data-au="${n}" data-p="1" value="${esc(a[1])}" placeholder="Fornavn" aria-label="Fornavn"><button class="mini" data-a="aurm" data-k="${n}" title="Fjern forfatter" aria-label="Fjern forfatter">−</button></span>`).join("")}
+    <span></span><button class="mini" data-a="auadd" style="width:auto;padding:0 6px;font-size:12px;justify-self:start">+ Legg til forfatter</button>
+    ${f("Dato","date")}
+    ${i.type==="bok"?f("Utgave","edition")+f("Sted","place")+f("Forlag","publisher")+f("ISBN","isbn"):f(i.type==="avis"?"Publikasjon":"Nettsted","site")+f("URL","url")}
+  </div>`}
+function renderPlus(){$("plusm").innerHTML=ui.plus?`<div class="zmenu" style="left:60px;top:38px"><div class="hd">Nytt element</div><button data-a="newitem" data-k="bok">Bok</button><button data-a="newitem" data-k="avis">Avisartikkel</button><button data-a="newitem" data-k="nettside">Nettside</button><hr><button data-a="nope">Flere ›</button></div>`:""}
+
+/* Word */
+function renderWordUI(){
+  $("rtabs").innerHTML=[["fil","Fil"],["hjem","Hjem"],["sett","Sett inn"],["ref","Referanser"],["zotero","Zotero"]].map(([k,l])=>`<button class="${ui.wtab===k?"on":""}" data-a="wtab" data-k="${k}">${l}</button>`).join("");
+  $("rbody").innerHTML=ui.wtab==="zotero"?`<button class="rb" data-a="cite"><span class="ic" style="background:#cc2936">Z</span>Add/Edit<br>Citation</button><button class="rb" data-a="bib"><span class="ic" style="background:#cc2936">☰</span>Add/Edit<br>Bibliography</button><span class="rsep"></span><button class="rb" data-a="prefs"><span class="ic" style="background:#666">⚙</span>Document<br>Preferences</button><button class="rb" data-a="refresh"><span class="ic" style="background:#2e9b48">⟳</span>Refresh</button><button class="rb" data-a="nope"><span class="ic" style="background:#999">⛓</span>Unlink<br>Citations</button>`
+    :`<span class="rmuted">${ui.wtab==="hjem"?"Skrift, avsnitt og stiler øver du på i Word-øvelsene.":"Ikke med i denne øvelsen."} Henvisninger fra Zotero finner du i fanen <b>Zotero</b>.</span>`;
+  renderCbar();
+}
+function cResults(){const q=nrm(ui.cbar.q);if(!q)return [];return S.items.filter(i=>!dupGroups().some(g=>g.slice(1).includes(i))&&(nrm(i.title).includes(q)||i.au.some(a=>nrm(a[0]).includes(q)||nrm(a[1]).includes(q))||String(yr(i)).includes(q))).slice(0,6)}
+function renderCbar(){const w=$("cbarw");if(!w)return;const c=ui.cbar;if(!c){w.innerHTML="";return}
+  const res=cResults();
+  w.innerHTML=`<div class="cwrap"><div class="cbar"><span class="zlogo">Z</span><div class="cin">${c.items.map((x,n)=>{const i=S.items.find(y=>y.id===x.id);const [a,y]=inText(i);return `<button class="chipz" data-a="chip" data-k="${n}" title="Klikk for å legge til sidetall">${esc(a)}, ${esc(y)}${x.p?`, s. ${esc(x.p)}`:""}</button>`}).join("")}<input id="cq" value="${esc(c.q)}" placeholder="${c.items.length?"":"Søk etter forfatter, tittel eller år"}" autocomplete="off" aria-label="Søk etter kilde"></div></div>
+   ${res.length?`<div class="cres">${res.map((i,n)=>`<button class="${n?"":"first"}" data-a="cpick" data-k="${i.id}"><b>${esc(i.title)}</b><br><small>${esc(auList(i))} · ${esc(yr(i)||"")}</small></button>`).join("")}</div>`:""}
+   ${c.pageFor!=null?`<div class="cpage"><label>Side <input id="cpg" value="${esc(c.items[c.pageFor].p||"")}" autocomplete="off"></label><button class="btn p" data-a="cpageok">OK</button></div>`:""}
+   <div class="chelp">${c.items.length?"Trykk <b>Enter</b> for å sette inn. Klikk på kilden for å legge til sidetall. <b>Esc</b> avbryter.":"Skriv for å søke, og velg kilden i listen."}</div></div>`;
+  const f=$(c.pageFor!=null?"cpg":"cq");if(f){f.focus();if(f.id==="cq")f.setSelectionRange(f.value.length,f.value.length)}
+}
+function renderOv(){const o=$("ov");let h="";
+  if(ui.dlg==="newcoll")h=`<div class="modal"><div class="dlg" role="dialog" aria-label="Ny samling"><h4>Ny samling</h4><div class="bd"><label>Navn <input type="text" id="collname" value="Ny samling" autocomplete="off"></label></div><div class="ft"><button class="btn" data-a="dclose">Avbryt</button><button class="btn p" data-a="collok">OK</button></div></div></div>`;
+  if(ui.dlg==="wand")h=`<div class="modal"><div class="dlg" role="dialog" aria-label="Legg til element med identifikator"><h4>Legg til element med identifikator</h4><div class="bd"><span style="color:#555">Skriv inn ISBN, DOI, PMID eller arXiv-ID for å legge til i biblioteket:</span><input type="text" id="wandin" autocomplete="off"></div><div class="ft"><button class="btn" data-a="dclose">Avbryt</button><button class="btn p" data-a="wandok">Legg til</button></div></div></div>`;
+  if(ui.dlg==="prefs"){const p=ui.prefSel;h=`<div class="modal"><div class="dlg" role="dialog" aria-label="Zotero – Document Preferences"><h4>Zotero – Document Preferences</h4><div class="bd"><b style="font-size:12px">Citation Style</b><div class="stl">${[["apa","American Psychological Association 7th edition"],["chicago","Chicago Manual of Style 17th edition (author-date)"],["harvard","Cite Them Right 12th edition – Harvard"],["mla","Modern Language Association 9th edition"]].map(([k,l])=>`<button class="${p.style===k?"on":""}" data-a="pstyle" data-k="${k}">${l}</button>`).join("")}</div>
+    <label style="font-size:12px;font-weight:700">Language <select id="plang"><option value="en"${p.lang==="en"?" selected":""}>English (US)</option><option value="nb"${p.lang==="nb"?" selected":""}>Norsk (bokmål)</option><option value="nn"${p.lang==="nn"?" selected":""}>Norsk (nynorsk)</option></select></label></div><div class="ft"><button class="btn" data-a="dclose">Cancel</button><button class="btn p" data-a="prefok">OK</button></div></div></div>`}
+  o.innerHTML=h;const f=o.querySelector("input[type=text]");if(f){f.focus();f.select()}
+  $("cpopw")&&($("cpopw").innerHTML=ui.cpop?`<div class="cpop">${ui.cpop}</div>`:"");
+  renderPlus();
+}
+function toast(msg,cls){const box=$("toasts");if(!box)return;while(box.children.length>=2)box.firstChild.remove();const t=document.createElement("div");t.className="toast"+(cls?" "+cls:"");t.innerHTML=msg;box.appendChild(t);setTimeout(()=>t.remove(),3800)}
+
+/* ---------- actions ---------- */
+function addItem(o){const i={id:"i"+(++S.seq),type:"bok",title:"",au:[["",""]],date:"",edition:"",place:"",publisher:"",isbn:"",site:"",url:"",coll:[],...JSON.parse(JSON.stringify(o))};
+  if(ui.view!=="lib"&&ui.view!=="dup"&&S.colls.includes(ui.view))i.coll=[ui.view];S.items.push(i);return i}
+function insertAtRange(node,block){const r=ui.range;if(!r||!doc().contains(r.startContainer))return false;
+  if(block){let b=r.startContainer.nodeType===1?r.startContainer:r.startContainer.parentNode;while(b&&b.parentNode!==doc())b=b.parentNode;if(!b)return false;
+    if(b.tagName==="P"&&!b.textContent.trim())b.replaceWith(node);else b.after(node);return true}
+  const rr=r.cloneRange();rr.collapse(false);const t=rr.startContainer;const prev=t.nodeType===3?t.textContent.slice(0,rr.startOffset):"";
+  if(prev&&!/\s$/.test(prev)){rr.insertNode(document.createTextNode(" "));rr.collapse(false)}
+  rr.insertNode(node);const r2=document.createRange();r2.setStartAfter(node);r2.collapse(true);ui.range=r2;return true}
+function act(a,el){const k=el&&el.dataset?el.dataset.k:null;
+  if(a!=="plus")ui.plus=false;if(a!=="ctx")ui.menu=null;
+  switch(a){
+    case "app":S.app=k;ui.cpop=null;showApp();if(k==="word"){/* keep */}renderOv();return;
+    case "view":ui.view=k;ui.sel=null;break;
+    case "sel":ui.sel=k;break;
+    case "newcoll":ui.dlg="newcoll";break;
+    case "collok":{const n=$("collname").value.trim();if(!n){toast("Skriv et navn på samlingen.");return}if(S.colls.some(c=>nrm(c)===nrm(n))){toast("Det finnes allerede en samling med det navnet.");return}S.colls.push(n);ui.view=n;ui.sel=null;ui.dlg=null;break}
+    case "dclose":ui.dlg=null;break;
+    case "plus":ui.plus=!ui.plus;renderPlus();return;
+    case "newitem":{const i=addItem({type:k});ui.sel=i.id;ui.plus=false;renderZot();renderOv();setTimeout(()=>{const t=$("zf-title");if(t)t.focus()},0);check();return}
+    case "wand":ui.dlg="wand";break;
+    case "wandok":{const v=$("wandin").value.replace(/[\s-]/g,"");if(!v){toast("Skriv inn et nummer først.");return}
+      if(v!==ISBN){toast("Fant ingen element for identifikatoren. Sjekk at nummeret er riktig.");return}
+      if(book()){toast("Boka finnes allerede i biblioteket.");ui.dlg=null;break}
+      const i=addItem(BOOK);ui.sel=i.id;ui.dlg=null;toast("Boka er lagt til. Sjekk alltid at informasjonen er riktig!");break}
+    case "sync":toast("Synkronisering krever en Zotero-konto. Det er ikke med i denne øvelsen.");return;
+    case "merge":{const g=dupGroups().find(x=>x[0].id===ui.sel);if(!g)return;const keep=g[0];g.slice(1).forEach(d=>{d.coll.forEach(c=>{if(!keep.coll.includes(c))keep.coll.push(c)});for(const f of ["isbn","place","publisher"])if(!keep[f]&&d[f])keep[f]=d[f];S.items=S.items.filter(x=>x!==d)});ui.sel=null;toast("Elementene er slått sammen.");break}
+    case "auadd":{const i=S.items.find(x=>x.id===ui.sel);i.au.push(["",""]);break}
+    case "aurm":{const i=S.items.find(x=>x.id===ui.sel);i.au.splice(+k,1);if(!i.au.length)i.au.push(["",""]);break}
+    case "addto":{const i=S.items.find(x=>x.id===ui.menu.id);if(!i.coll.includes(k))i.coll.push(k);toast(`Lagt til i «${esc(k)}».`);ui.menu=null;$("ctxm")?.remove();break}
+    case "rmcoll":{const i=S.items.find(x=>x.id===ui.menu.id);i.coll=i.coll.filter(c=>c!==ui.view);ui.menu=null;$("ctxm")?.remove();break}
+    case "trash":{S.items=S.items.filter(x=>x.id!==ui.menu.id);ui.sel=null;ui.menu=null;$("ctxm")?.remove();toast("Elementet er flyttet til papirkurven.");break}
+    case "connector":{if(art()){ui.cpop=`<b>Allerede lagret</b>Denne artikkelen ligger allerede i Zotero.`}else{const i=addItem(ART);const where=i.coll[0]||"Mitt bibliotek";
+        ui.cpop=`<b>✓ Lagret i «${esc(where)}»</b>📰 Avisartikkel<br>${esc(i.title)}`;if(!i.coll.length)toast(collSE()?"Lagret i Mitt bibliotek. Dra den over på Særemne i Zotero.":"Lagret i Mitt bibliotek.")}
+      renderOv();setTimeout(()=>{ui.cpop=null;renderOv()},3200);renderZot();check();return}
+    case "wtab":ui.wtab=k;ui.cbar=null;renderWordUI();return;
+    case "prefs":ui.prefSel=S.prefs?{...S.prefs}:{style:"apa",lang:"en"};ui.dlg="prefs";ui.afterPrefs=null;break;
+    case "pstyle":ui.prefSel.style=k;ui.prefSel.lang=$("plang").value;break;
+    case "prefok":{ui.prefSel.lang=$("plang").value;S.prefs={...ui.prefSel};ui.dlg=null;renderFields();if(ui.afterPrefs){ui.afterPrefs=null;ui.cbar={items:ui.editCit?JSON.parse(ui.editCit.dataset.c):[],q:"",pageFor:null};setTimeout(renderCbar,0)}
+      if(S.prefs.lang!=="nb"||S.prefs.style!=="apa")toast("Lagret. Oppdraget ber om APA 7 og Norsk (bokmål). Du kan endre i Document Preferences.");break}
+    case "cite":{if(!ui.range||!doc().contains(ui.range.startContainer)){if(!ui.editCit){toast("Klikk i teksten der henvisningen skal stå først.");return}}
+      if(!S.prefs){ui.prefSel={style:"apa",lang:"en"};ui.dlg="prefs";ui.afterPrefs=true;break}
+      ui.cbar={items:ui.editCit?JSON.parse(ui.editCit.dataset.c):[],q:"",pageFor:null};renderCbar();return}
+    case "cpick":{ui.cbar.items.push({id:k,p:""});ui.cbar.q="";renderCbar();return}
+    case "chip":ui.cbar.pageFor=+k;renderCbar();return;
+    case "cpageok":{ui.cbar.items[ui.cbar.pageFor].p=$("cpg").value.trim();ui.cbar.pageFor=null;renderCbar();return}
+    case "bib":{if(doc().querySelector(".zbib")){toast("Litteraturlisten finnes allerede. Den oppdateres når du setter inn henvisninger eller klikker Refresh.");return}
+      if(!S.prefs){ui.prefSel={style:"apa",lang:"en"};ui.dlg="prefs";break}
+      const b=document.createElement("div");b.className="zbib";b.contentEditable="false";if(!insertAtRange(b,true)){toast("Klikk i dokumentet der litteraturlisten skal stå først.");return}renderFields();toast("Litteraturlisten er satt inn.");check();return}
+    case "refresh":if(!doc().querySelector(".zcit")){toast("Det er ingen henvisninger å oppdatere ennå.");return}renderFields();toast("Henvisningene og litteraturlisten er oppdatert.");check();return;
+    case "nope":toast("Det er ikke med i denne øvelsen.");return;
+  }
+  renderZot();renderOv();check();
+}
+function commitCite(){const c=ui.cbar;if(!c.items.length){toast("Velg minst én kilde først.");return}
+  let sp=ui.editCit;if(sp){sp.dataset.c=JSON.stringify(c.items);sp.classList.remove("sel");ui.editCit=null}
+  else{sp=document.createElement("span");sp.className="zcit";sp.contentEditable="false";sp.dataset.c=JSON.stringify(c.items);if(!insertAtRange(sp,false)){toast("Klikk i teksten der henvisningen skal stå først.");return}}
+  ui.cbar=null;renderCbar();renderFields();check()}
+
+/* events */
+screen.addEventListener("click",e=>{
+  const cit=e.target.closest(".zcit");if(cit){doc().querySelectorAll(".zcit.sel").forEach(x=>x.classList.remove("sel"));cit.classList.add("sel");ui.editCit=cit;return}
+  if(doc()&&doc().contains(e.target)&&ui.editCit){ui.editCit.classList.remove("sel");ui.editCit=null}
+  const b=e.target.closest("[data-a]");if(!b){if(ui.plus||ui.menu){ui.plus=false;ui.menu=null;$("ctxm")?.remove();renderPlus()}return}
+  if(b.tagName==="BUTTON")e.preventDefault();act(b.dataset.a,b)});
+screen.addEventListener("mousedown",e=>{if(e.target.closest(".rb,.cwrap"))e.preventDefault()});
+screen.addEventListener("dblclick",e=>{if(e.target.closest(".zcit"))act("cite")});
+screen.addEventListener("contextmenu",e=>{
+  const z=e.target.closest(".zl[data-k='lib']");if(z){e.preventDefault();ctxMenu(e,`<button data-a="newcoll">Ny samling …</button>`);return}
+  const r=e.target.closest("tr.it");if(!r||ui.view==="dup")return;e.preventDefault();ui.sel=r.dataset.k;renderZot();ui.menu={id:r.dataset.k};
+  ctxMenu(e,`${S.colls.length?`<div class="hd">Legg til i samling</div>${S.colls.map(c=>`<button data-a="addto" data-k="${esc(c)}">📁 ${esc(c)}</button>`).join("")}<hr>`:`<div class="hd">Ingen samlinger ennå</div><hr>`}${ui.view!=="lib"?`<button data-a="rmcoll">Fjern fra samlingen</button>`:""}<button data-a="trash">Flytt til papirkurven …</button>`)});
+function ctxMenu(e,html){$("ctxm")?.remove();const r=screen.getBoundingClientRect(),sc=r.width/screen.offsetWidth;const m=document.createElement("div");m.className="zmenu";m.id="ctxm";m.style.left=Math.min((e.clientX-r.left)/sc,screen.offsetWidth-220)+"px";m.style.top=Math.min((e.clientY-r.top)/sc,screen.offsetHeight-160)+"px";m.innerHTML=html;screen.appendChild(m);if(!ui.menu)ui.menu={id:null}}
+screen.addEventListener("dragstart",e=>{const t=e.target.closest("[data-drag]");if(t){e.dataTransfer.setData("text/plain",t.dataset.drag);e.dataTransfer.effectAllowed="copy"}});
+screen.addEventListener("dragover",e=>{const t=e.target.closest(".zl[data-drop]");if(t&&t.dataset.drop!=="lib"){e.preventDefault();t.classList.add("drop")}});
+screen.addEventListener("dragleave",e=>{const t=e.target.closest(".zl[data-drop]");if(t)t.classList.remove("drop")});
+screen.addEventListener("drop",e=>{const t=e.target.closest(".zl[data-drop]");if(!t)return;e.preventDefault();const id=e.dataTransfer.getData("text/plain"),c=t.dataset.drop;const i=S.items.find(x=>x.id===id);if(i&&c!=="lib"&&!i.coll.includes(c)){i.coll.push(c);toast(`Lagt til i «${esc(c)}».`)}renderZot();check()});
+screen.addEventListener("input",e=>{const t=e.target;const i=S.items.find(x=>x.id===ui.sel);
+  if(t.dataset.f&&i&&t.dataset.f!=="type"){i[t.dataset.f]=t.value;refreshMidOnly();check();return}
+  if(t.dataset.au!=null&&i){i.au[+t.dataset.au][+t.dataset.p]=t.value;refreshMidOnly();check();return}
+  if(t.id==="cq"){ui.cbar.q=t.value;const pos=t.selectionStart;renderCbar();const q=$("cq");if(q)q.setSelectionRange(pos,pos);return}});
+screen.addEventListener("change",e=>{const t=e.target;if(t.dataset.f==="type"){const i=S.items.find(x=>x.id===ui.sel);i.type=t.value;renderZot();check()}});
+function refreshMidOnly(){const m=$("zmid"),st=m.scrollTop;const r=$("zright").innerHTML;/* re-render list only */
+  const its=viewItems().slice().sort((a,b)=>a.title.localeCompare(b.title,"nb"));
+  m.querySelectorAll("tr.it").forEach(tr=>{const i=S.items.find(x=>x.id===tr.dataset.k);if(i){tr.cells[0].textContent=(i.type==="bok"?"📕 ":i.type==="avis"?"📰 ":"🌐 ")+(i.title||"Uten tittel");tr.cells[1].textContent=((i.au[0]||[])[0]||"")+(i.au.length>1?" mfl.":"");tr.cells[2].textContent=yr(i)||""}});m.scrollTop=st}
+document.addEventListener("selectionchange",()=>{const s=getSelection();if(!s.rangeCount||!doc())return;const r=s.getRangeAt(0);if(doc().contains(r.startContainer))ui.range=r.cloneRange()});
+document.addEventListener("keydown",e=>{if(!screen.contains(e.target))return;
+  if(e.key==="Escape"){if(ui.cbar){ui.cbar=null;renderCbar();return}if(ui.dlg){ui.dlg=null;renderOv();return}$("ctxm")?.remove();ui.plus=false;renderPlus();return}
+  if(e.key==="Enter"){const id=e.target.id;
+    if(id==="cq"){e.preventDefault();const first=document.querySelector(".cres button.first");if(first&&ui.cbar.q.trim()){act("cpick",first);return}commitCite();return}
+    if(id==="cpg"){e.preventDefault();act("cpageok");return}
+    if(id==="collname"){e.preventDefault();act("collok");return}
+    if(id==="wandin"){e.preventDefault();act("wandok");return}}
+  if(e.target.closest&&e.target.closest(".zcit,.zbib")){e.preventDefault()}
+  if(doc()&&doc().contains(e.target)&&(e.key==="Backspace"||e.key==="Delete")){const s=getSelection();if(s.rangeCount){const r=s.getRangeAt(0);const frag=r.cloneContents();if(frag.querySelector&&frag.querySelector(".zbib,.zcit")){e.preventDefault();toast("Ikke slett eller skriv i henvisninger fra Zotero her. Endre dem med Add/Edit Citation.")}}}
+});
+document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{S.os=b.dataset.os;ui.cbar=null;build()}));
+build();check();
+</script>
+</body>
+</html>
